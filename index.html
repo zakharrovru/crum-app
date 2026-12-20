@@ -610,7 +610,7 @@ footer p{width:auto;margin:0;text-align:center}
 .product-card:not(.case) .copy h2 button{font-weight:600;text-wrap:pretty}
 .case .copy h2{font-size:1.26rem}
 .case .savings{line-height:1.55}
-.case .offer{font-size:.96rem}
+.case .offer{font-size:.96rem;text-wrap:balance}
 .build small{font-size:.86rem}
 .shortcuts a{background:none;border-block:1px solid var(--line);border-radius:0;padding-inline:0}
 .shortcuts .icon:first-child{width:20px}
@@ -1581,7 +1581,7 @@ function card(p) {
  <button data-favorite="${p.id}" class="heart" aria-label="В избранное · ${p.name}" aria-pressed="${fav}">${icon('heart')}</button></div>
  <div class="copy"><h2><button data-product="${p.id}">${p.name}</button></h2>
  <p class="portion"><span>${pack || p.id === 'duo' ? p.note : p.weight + ' г'}</span>${!pack ? `<span class="compact">${p.weight} г · ${money(p.price)}</span>` : ''}${rating ? `<b class="rating" aria-label="Ваша оценка ${rating} из 5">${icon('star')} ${rating}</b>` : ''}${p.id === 'cherry' ? ' · Острое' : ''}</p>
- ${pack ? `<p class="offer">Три вкуса по две банки · ${money(crate.price / 6)} за порцию</p><p class="savings"><s>${money(retail)}</s> в конструкторе · выгода ${money(retail - crate.price)}</p>` : ''}
+ ${pack ? `<p class="offer">3 вкуса по 2 банки · ${money(crate.price / 6)} за банку</p><p class="savings"><s>${money(retail)}</s> в конструкторе · выгода ${money(retail - crate.price)}</p>` : ''}
  <div class="price"><strong>${money(p.price)}</strong><div class="unit-controls">${controls(p)}</div></div></div></article>`;
 }
 function filtered() {
