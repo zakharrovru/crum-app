@@ -885,6 +885,109 @@ footer p{width:auto;margin:0;text-align:center}
 }
 @media(max-width:760px) and (max-height:500px){.hero{min-height:250px}.hero-content{margin-top:128px}}
 
+
+/* Disclosures keep their actual content height, including enlarged text. */
+details.moving{overflow:clip;overflow-anchor:none}
+details summary{align-items:center;gap:8px;min-height:48px}
+summary .icon{transition:transform .2s var(--ease)}
+details.folding summary .icon,.reviews[open] summary .icon{transform:none}
+.dialog-copy .ingredients p{margin:0 0 12px;line-height:1.45}
+.dialog-copy .ingredients small{margin:4px 0 17px}
+.dialog-copy .ingredients strong{font-weight:600}
+.dialog-copy .reviews summary,.ingredients summary{padding:16px 0}
+dialog .buy{z-index:1}
+@media(prefers-reduced-motion:no-preference){
+ details.moving:not(.folding)>:not(summary){animation:reveal-copy .21s var(--ease)}
+ @keyframes reveal-copy{from{opacity:.3;transform:translateY(-3px)}}
+}
+
+/* Checkout uses the same fixed action area and safe insets as the cart. */
+.checkout-layout>*,.checkout-layout form,.order-summary{min-width:0}
+.checkout-page .screen-title{margin-bottom:16px}
+.checkout-page .form-section.contacts{margin-top:18px}
+.checkout-page .form-heading{margin:0;gap:0 6px}
+.checkout-page .form-heading h2,.checkout-page .form-heading .back-link{margin:0}
+.checkout-page .form-heading :is(a,button){font-weight:500;min-height:44px;color:var(--muted);font-size:.92rem;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#c2bfba}
+.checkout-page .checkout-note,.checkout-page .pickup-note{font-size:.875rem;margin:0 0 12px}
+.checkout-page .pickup-note{margin:9px 0 0}
+.checkout-page label{margin:14px 0 0;font-size:.94rem;line-height:1.38}
+.checkout-page input:not([type=checkbox]),.checkout-page textarea,#coupon{font-size:max(16px,1rem);min-width:0;margin:6px 0 0;line-height:1.4;transition:border-color .16s,box-shadow .16s;border-color:#928e89}
+.checkout-page input:focus,.checkout-page textarea:focus,#coupon:focus{outline:none;border-color:var(--text);box-shadow:0 0 0 1px var(--text)}
+.checkout-page input[aria-invalid=true]{outline:none;border-color:#a5241c;box-shadow:0 0 0 1px #a5241c}
+.checkout-page .field-error:not(:empty){display:block;margin-top:6px;line-height:1.35;font-weight:500}
+.checkout-page .comment{margin-top:22px}
+.checkout-page .comment textarea{margin:0 0 16px;min-height:90px;resize:vertical}
+.checkout-page .order-summary .mini-line{align-items:baseline}
+.checkout-page .order-summary .mini-line b{font-weight:550}
+.checkout-page .order-summary .totals{border-top:1px solid var(--line);margin-top:16px;padding:4px 0 0}
+.checkout-page .order-summary .dock{margin-top:20px}
+.checkout-page .dock button{font-variant-numeric:tabular-nums}
+@media(max-width:850px){
+ .checkout-page .order-summary .dock{margin-top:0}
+ .checkout-page .screen-title{margin-bottom:12px}
+ .checkout-page .form-section.contacts{margin-top:14px}
+ .checkout-page .checkout-layout{gap:12px}
+ .checkout-page .form-heading{gap:0 5px}
+ .checkout-page .form-heading :is(a,button){font-size:.88rem}
+ .checkout-page .order-summary{padding:0}
+ .typing .bottom-nav{visibility:hidden}
+ .typing .order-summary .dock{bottom:var(--keyboard)}
+ html.typing:has(.dock){scroll-padding-bottom:calc(14px + var(--action-height,72px) + var(--keyboard))}
+ html.typing #app:has(.dock){padding-bottom:calc(22px + var(--action-height,72px) + var(--keyboard))}
+}
+@media(max-width:360px){
+ .checkout-page .form-heading :is(a,button){font-size:.84rem}
+ .checkout-page .form-section.contacts{margin-top:7px}
+ .checkout-page label{margin-top:10px}
+ .checkout-page .checkout-note,.checkout-page .pickup-note{font-size:.83rem;margin-bottom:0}
+ .checkout-page .form-heading h2{font-size:1.1rem}
+ .checkout-page .form-section .checkout-note{font-size:.8125rem}
+ .checkout-page input:not([type=checkbox]){padding-block:11px}
+ main .checkout-page.page{margin-top:9px}
+ .checkout-page .screen-title{margin-bottom:8px}
+}
+
+/* Confirmation is a single centred column with two equally wide actions. */
+.success{width:min(100%,425px);margin:clamp(24px,7vh,80px) auto 20px;padding:0}
+.confirmation-photo{display:flex;position:relative;justify-content:center;width:max-content;max-width:100%;margin:0 auto 26px}
+.confirmation-photo .shot{width:clamp(64px,20vw,82px);height:auto;aspect-ratio:1;border-radius:17px}
+.confirmation-photo .shot+.shot{margin-left:-10px;box-shadow:0 0 0 3px #fff}
+.confirmation-photo .success-symbol{background:var(--text);color:white;margin:0}
+.confirmation-photo .shot~.success-symbol{position:absolute;bottom:-9px;right:-10px;min-width:36px;height:36px;border:3px solid white}
+.confirmation-photo .success-symbol .icon{width:19px;height:19px;stroke-width:2.5}
+.success h1{font-size:clamp(1.55rem,6.6vw,2rem);letter-spacing:-.035em}
+.success .confirmation-id{margin:6px 0 0;font-size:.9rem;font-variant-numeric:tabular-nums}
+.confirmation-summary{margin:24px 0 18px;padding:15px 0;border-block:1px solid var(--line);font-variant-numeric:tabular-nums}
+.confirmation-summary>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;text-align:left}
+.confirmation-summary>div+div{margin-top:7px;color:var(--muted);font-size:.94rem}
+.confirmation-summary dd{font-weight:600}
+.confirmation-summary div:first-child dd{font-size:1.2rem;letter-spacing:-.025em}
+.confirmation-summary div:last-child dd{color:#28603b}
+.confirmation-summary div:first-child{font-weight:600}
+.success .confirmation-note{margin:0 auto 22px;max-width:35ch;font-size:.94rem;line-height:1.5;text-wrap:balance}
+.success .button-row{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.success .button-row a{width:100%;min-height:52px}
+@media(max-height:630px) and (max-width:360px){
+ .checkout-page .screen-title{margin-bottom:5px}
+ .checkout-page .form-section.contacts{margin-top:5px}
+ .checkout-page label{margin-top:8px}
+ .checkout-page input:not([type=checkbox]){margin-top:4px}
+ .checkout-page .form-section .comment{margin-top:14px}
+}
+@media(max-height:630px){
+ .success{margin-top:18px}
+ .confirmation-photo{margin-bottom:17px}
+ .success .confirmation-note{margin-bottom:14px;font-size:.88rem}
+ .confirmation-summary{margin:16px 0 12px;padding:12px 0}
+ .success .button-row a{min-height:48px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .success .success-symbol{animation:confirm-in .32s var(--ease)}
+ .success .success-symbol path{stroke-dasharray:24;animation:confirm-tick .34s ease-out}
+ @keyframes confirm-in{from{opacity:.5;transform:scale(.7)}}
+ @keyframes confirm-tick{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+}
+
 </style>
 </head>
 <body>
@@ -1116,15 +1219,15 @@ function totals(cart,mode='pickup',useBonus=false,balance=0){
 function canAddBox(items,size){return [4,6,12].includes(size)&&validItems(items)&&items.length===size&&items.every(id=>options.some(p=>p.id===id));}
 function validateCheckout({name='',phone='',address='',mode}={}){
  const errors={};
- if(typeof name!=='string'||!name.trim())errors.name='Введите имя';
+ if(typeof name!=='string'||!name.trim())errors.name='Введи имя';
  else if(name.trim().length>60)errors.name='Сократите имя до 60 символов';
- if(typeof phone!=='string'||phone.length>30||!/^[+\d\s()-]+$/.test(phone)||!/^(7|8)\d{10}$/.test(phone.replace(/\D/g,'')))errors.phone='Введите российский номер: +7 и 10 цифр';
- if(mode==='delivery'&&(typeof address!=='string'||address.trim().length<8))errors.address='Укажите улицу и дом, при необходимости — квартиру';
+ if(typeof phone!=='string'||phone.length>30||!/^[+\d\s()-]+$/.test(phone)||!/^(7|8)\d{10}$/.test(phone.replace(/\D/g,'')))errors.phone='Введи номер в формате +7 (999) 123-45-67';
+ if(mode==='delivery'&&(typeof address!=='string'||address.trim().length<8))errors.address='Укажи улицу и номер дома';
  else if(mode==='delivery'&&address.length>180)errors.address='Сократите адрес до 180 символов';
  return errors;
 }
 function giftInfo(value){
- return typeof value?.gift==='string'&&Object.hasOwn(presets,value.gift)?{gift:value.gift}:{};
+ return typeof value?.gift==='string'&&(value.gift==='custom'||Object.hasOwn(presets,value.gift))?{gift:value.gift}:{};
 }
 
 
@@ -1565,6 +1668,136 @@ function bindTouch(app, sheet, actions) {
     clean();
   });
   window.addEventListener('hashchange', clean);
+}
+
+// Keep native details/summary semantics. Animate the measured content rather than
+// guessing a maximum height for a recipe or a multi-line customer review.
+const still = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+function keepVisible(target, dialog) {
+  const sheet = dialog.contains(target);
+  const viewport = window.visualViewport;
+  const top =
+    (sheet ? dialog.querySelector('.gallery-top').getBoundingClientRect().bottom : viewport?.offsetTop || 0) +
+    10;
+  const bar = sheet ? dialog.querySelector('.buy') : document.querySelector('.dock, .bottom-nav');
+  const bottom =
+    Math.min(
+      (viewport?.height || innerHeight) + (viewport?.offsetTop || 0),
+      bar && getComputedStyle(bar).position !== 'static' && bar.offsetHeight
+        ? bar.getBoundingClientRect().top
+        : Infinity,
+    ) - 12;
+  const r = target.getBoundingClientRect();
+  const distance = Math.min(r.top - top, Math.max(0, r.bottom - bottom));
+  if (Math.abs(distance) > 1) (sheet ? dialog : window).scrollBy({ top: distance, behavior: 'instant' });
+}
+
+function bindShoppingUI(app, dialog) {
+  const moving = new WeakMap();
+  function disclose(e) {
+    const summary = e.target.closest('summary');
+    if (!summary || e.defaultPrevented || e.target.closest('a,button,input')) return;
+    const panel = summary.parentElement;
+    if (panel.tagName !== 'DETAILS') return;
+    e.preventDefault();
+    const previous = moving.get(panel);
+    const opening = previous ? !previous.opening : !panel.open;
+    if (previous) cancelAnimationFrame(previous.frame);
+    const start = panel.getBoundingClientRect().height;
+    panel.classList.toggle('folding', !opening);
+    panel.style.removeProperty('height');
+    panel.open = true;
+    const end = opening
+      ? panel.getBoundingClientRect().height
+      : summary.getBoundingClientRect().height + panel.offsetHeight - panel.clientHeight;
+    const finish = () => {
+      panel.open = opening;
+      panel.classList.remove('moving', 'folding');
+      panel.style.removeProperty('height');
+      moving.delete(panel);
+      if (opening && panel.isConnected) keepVisible(panel, dialog);
+    };
+    if (still() || Math.abs(start - end) < 1) {
+      finish();
+      return;
+    }
+    const job = { opening };
+    moving.set(panel, job);
+    panel.classList.add('moving');
+    panel.style.height = start + 'px';
+    let began;
+    const tick = (now) => {
+      began ??= now;
+      const fraction = Math.min(1, Math.max(0, (now - began) / (opening ? 235 : 180)));
+      if (fraction === 1 || !panel.isConnected || still()) {
+        finish();
+        return;
+      }
+      const progress = 1 - (1 - fraction) ** 3;
+      panel.style.height = start + (end - start) * progress + 'px';
+      if (opening) keepVisible(panel, dialog);
+      job.frame = requestAnimationFrame(tick);
+    };
+    job.frame = requestAnimationFrame(tick);
+  }
+  app.addEventListener('click', disclose);
+  dialog.addEventListener('click', disclose);
+
+  // A soft keyboard may shrink only the visual viewport. Keep the field and
+  // its validation hint above the action bar without changing the page scale.
+  const viewport = window.visualViewport;
+  const fieldObserver = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(schedule);
+  let scheduled;
+  function syncInput() {
+    const input = document.activeElement;
+    const editing = input?.matches?.('#checkout-form input,#checkout-form textarea,#coupon');
+    const root = document.documentElement;
+    const lift =
+      editing && viewport && viewport.scale === 1 && innerHeight - viewport.height > 100
+        ? Math.max(0, innerHeight - viewport.height - viewport.offsetTop)
+        : 0;
+    root.classList.toggle('typing', lift > 0);
+    root.style.setProperty('--keyboard', lift + 'px');
+    if (editing) keepVisible(input.closest('label') || input, dialog);
+  }
+  function schedule() {
+    if (!scheduled)
+      scheduled = requestAnimationFrame(() => {
+        scheduled = null;
+        syncInput();
+      });
+  }
+  // Text scaling and inline errors may move an already focused field.
+  app.addEventListener('focusin', (e) => {
+    if (!e.target.matches('#checkout-form input,#checkout-form textarea,#coupon')) return;
+    if (fieldObserver) {
+      fieldObserver.observe(e.target.form);
+      const bar = app.querySelector('.order-summary .dock');
+      if (bar) fieldObserver.observe(bar);
+    }
+    schedule();
+  });
+  app.addEventListener('focusout', () => {
+    fieldObserver?.disconnect();
+    schedule();
+  });
+  viewport?.addEventListener('resize', schedule);
+  viewport?.addEventListener('scroll', () => {
+    if (document.documentElement.classList.contains('typing')) schedule();
+  });
+  window.addEventListener('hashchange', schedule);
+  app.addEventListener('keydown', (e) => {
+    const input = e.target;
+    if (e.key !== 'Enter' || e.isComposing || !input.matches('#checkout-form input')) return;
+    e.preventDefault();
+    const next = { address: 'name', name: 'phone' }[input.name];
+    if (next) input.form.elements[next].focus();
+    else {
+      input.blur();
+      document.querySelector('.checkout-page button[type="submit"]')?.focus({ preventScroll: true });
+    }
+  });
 }
 
 
@@ -2060,6 +2293,7 @@ let recipient = 'her';
 let giftName = state.boxDraft.gift || '',
   changing = null;
 function giftTitle(gift) {
+  if (gift === 'custom') return 'Свой подарок';
   return Object.hasOwn(presets, gift) ? 'Набор «' + presets[gift].name + '»' : 'Своя коробка';
 }
 function gifts() {
@@ -2131,19 +2365,24 @@ function pickFlavor(id) {
 function focusSlot(i) {
   const slot = document.querySelector('[data-slot="' + i + '"]');
   slot?.focus({ preventScroll: true });
-  slot?.scrollIntoView?.({ block: 'nearest' });
+  const slots = document.querySelector('.box-slots');
+  const limit = document.querySelector('.box-buy')?.getBoundingClientRect?.().top;
+  if (slots?.getBoundingClientRect && slots.getBoundingClientRect().bottom + window.scrollY <= limit - 12)
+    window.scrollTo({ top: 0, behavior: motionPreference?.matches ? 'instant' : 'smooth' });
+  else slot?.scrollIntoView?.({ block: 'nearest' });
 }
 function startGift(key) {
   const set = presets[key],
-    path = route() === 'gifts' && key === 'custom' ? 'box/gift' : 'box';
+    target = set ? key : route() === 'gifts' ? 'custom' : '',
+    path = target === 'custom' ? 'box/gift' : 'box';
   if (!set && key !== 'custom') return;
-  if (state.savedDraft && key === (state.savedDraft.gift || 'custom')) {
+  if (state.savedDraft && target === (state.savedDraft.gift || '')) {
     if (!window.confirm('Вернуться к своей сборке без сохранения последних изменений в корзине?')) return;
     resetBoxDraft();
     openChild(path);
     return;
   }
-  if (!editingBoxId && giftName === (set ? key : '') && boxItems.length) {
+  if (!editingBoxId && giftName === target && boxItems.length) {
     openChild(path);
     return;
   }
@@ -2161,11 +2400,22 @@ function startGift(key) {
   state.savedDraft = null;
   editingBoxId = null;
   changing = null;
-  giftName = set ? key : '';
+  giftName = target;
   boxItems = set ? [...set.items] : [];
   boxSize = 4;
   saveBoxDraft();
   openChild(path);
+}
+// The editor and checkout are transient. Browser Back must not revive an
+// already submitted form or an empty builder after its draft was cleared.
+function completeStep(path) {
+  if (location.replace) location.replace('#' + path);
+  else location.hash = path;
+}
+function finishBox() {
+  resetBoxDraft();
+  if (window.history?.state?.from === 'cart') window.history.back();
+  else completeStep('cart');
 }
 function addGift(key) {
   if (!Object.hasOwn(presets, key) || !available(state, presets[key].items)) return;
@@ -2210,14 +2460,19 @@ function removeLine(l) {
   }
   persist();
   render();
+  const undo = app.querySelector?.('[data-action=undo]');
+  undo?.focus({ preventScroll: true });
+  undo?.scrollIntoView({ block: 'nearest' });
   announce('Позиция удалена. Можно вернуть.');
 }
 function undoLine() {
   if (!removed) return;
+  const restoredId = removed.line.id;
   state.cart.splice(removed.index, 0, removed.line);
   removed = null;
   persist();
   render();
+  app.querySelector?.('[data-remove="' + restoredId + '"]')?.focus({ preventScroll: true });
   announce('Позиция восстановлена');
 }
 function restoreRow() {
@@ -2251,9 +2506,9 @@ function lineTitle(l) {
 }
 function cart() {
   if (!state.cart.length)
-    return `<section class="section page"><h1>Корзина</h1>${restoreRow()}${empty('Корзина пока пуста', 'Начни с любимого вкуса или собери коробку для своих.')}</section>`;
+    return `<section class="section page"><h1>Корзина</h1>${restoreRow()}${empty('Корзина пока пуста', 'Начни с любимого вкуса или собери коробку для своих.')}${state.orders.length && !removed ? `<a class="secondary full" href="${orderRoute(state.orders[0].id)}">Открыть последний заказ</a>` : ''}</section>`;
   const t = quote(state, useBonus);
-  return `<section class="section page cart-page"><div class="page-heading"><h1>Корзина</h1><a href="#menu">В каталог ${icon('chevron')}</a></div>${restoreRow()}<div class="checkout-layout"><div><div class="cart-items">${state.cart.map((l) => `<article class="cart-item" data-line="${l.id}">${lineThumb(l)}<div class="cart-description"><h3>${lineTitle(l)}</h3><p>${l.items.length > 1 ? contentsText(l.items).replaceAll(' × 1,', ',').replace(/ × 1$/, '') : byId(l.items[0]).note}</p><strong>${money(linePrice(l) * l.quantity)}</strong>${available(state, l.items) ? '' : '<p class="danger">Нет в наличии. Замени или убери из корзины.</p>'}${l.items.length > 1 ? `<button class="text-link edit-box" data-editbox="${escape(l.id)}">Изменить вкусы</button>` : ''}</div><div class="quantity"><button data-qty="${l.id}" data-delta="-1" aria-label="Уменьшить количество ${lineTitle(l)}">${icon('minus')}</button><span>${l.quantity}</span><button data-qty="${l.id}" data-delta="1" aria-label="Увеличить количество ${lineTitle(l)}" ${l.quantity >= 99 ? 'disabled' : ''}>${icon('plus')}</button></div><button class="icon-button" data-remove="${l.id}" aria-label="Удалить ${lineTitle(l)}">${icon('close')}</button></article>`).join('')}</div><div class="fulfillment"><h2>Получение</h2>${modePicker()}</div></div><aside class="order-summary"><h2>Твой заказ</h2><div class="breakdown">${summary(t)}</div>${discountField(t)}<label class="bonus-toggle" ${state.balance ? '' : 'hidden'}><input id="use-bonus" type="checkbox" ${useBonus ? 'checked' : ''} ${state.balance ? '' : 'disabled'}><span>Списать баллы<small>Доступно ${state.balance} · до 20% суммы</small></span></label><div class="dock">${canOrder(state) ? `<a href="#checkout" class="primary full">Оформить · ${money(t.total)}</a>` : '<button class="primary full" disabled>Есть недоступные позиции</button>'}</div></aside></div></section>`;
+  return `<section class="section page cart-page"><div class="page-heading"><h1>Корзина</h1><a href="#menu">В каталог ${icon('chevron')}</a></div><div class="checkout-layout"><div><div class="cart-items">${state.cart.map((l, i) => `${removed?.index === i ? restoreRow() : ''}<article class="cart-item" data-line="${l.id}">${lineThumb(l)}<div class="cart-description"><h3>${lineTitle(l)}</h3><p>${l.items.length > 1 ? contentsText(l.items).replaceAll(' × 1,', ',').replace(/ × 1$/, '') : byId(l.items[0]).note}</p><strong>${money(linePrice(l) * l.quantity)}</strong>${available(state, l.items) ? '' : '<p class="danger">Нет в наличии. Замени или убери из корзины.</p>'}${l.items.length > 1 ? `<button class="text-link edit-box" data-editbox="${escape(l.id)}">Изменить вкусы</button>` : ''}</div><div class="quantity"><button data-qty="${l.id}" data-delta="-1" aria-label="Уменьшить количество ${lineTitle(l)}">${icon('minus')}</button><span>${l.quantity}</span><button data-qty="${l.id}" data-delta="1" aria-label="Увеличить количество ${lineTitle(l)}" ${l.quantity >= 99 ? 'disabled' : ''}>${icon('plus')}</button></div><button class="icon-button" data-remove="${l.id}" aria-label="Удалить ${lineTitle(l)}">${icon('close')}</button></article>`).join('')}${removed && removed.index >= state.cart.length ? restoreRow() : ''}</div><div class="fulfillment"><h2>Получение</h2>${modePicker()}</div></div><aside class="order-summary"><h2>Твой заказ</h2><div class="breakdown">${summary(t)}</div>${discountField(t)}<label class="bonus-toggle" ${state.balance ? '' : 'hidden'}><input id="use-bonus" type="checkbox" ${useBonus ? 'checked' : ''} ${state.balance ? '' : 'disabled'}><span>Списать баллы<small>Доступно ${state.balance} · до 20% суммы</small></span></label><div class="dock">${canOrder(state) ? `<a href="#checkout" class="primary full">К оформлению · ${money(t.total)}</a>` : '<button class="primary full" disabled>Есть недоступные позиции</button>'}</div></aside></div></section>`;
 }
 function summary(t, mode = state.mode) {
   const fromCrate = (t.cart || state.cart).reduce(
@@ -2265,7 +2520,7 @@ function summary(t, mode = state.mode) {
   return `<dl class="totals"><div><dt>Десерты</dt><dd>${money(t.subtotal)}</dd></div><div><dt>${mode === 'pickup' ? 'Самовывоз' : 'Доставка'}</dt><dd>${t.delivery ? money(t.delivery) : 'Бесплатно'}</dd></div>${t.promoDiscount ? `<div><dt>Код ${t.promoCode}</dt><dd>−${money(t.promoDiscount)}</dd></div>` : ''}${t.discount ? `<div><dt>Демобонусы</dt><dd>−${money(t.discount)}</dd></div>` : ''}<div class="total"><dt>Итого</dt><dd>${money(t.total)}</dd></div></dl>${saved ? `<p class="savings">Ваша выгода · ${money(saved)}</p><small>${[fromCrate ? 'Ящик вместо сборки вручную · ' + money(fromCrate) : '', t.promoDiscount ? 'Промокод · ' + money(t.promoDiscount) : '', t.discount ? 'Баллы · ' + money(t.discount) : ''].filter(Boolean).join(' / ')}</small>` : ''}<p class="earn-line">${icon('gift')} +${t.earned} баллов за заказ</p>`;
 }
 function modePicker() {
-  return `<div class="segmented">${[
+  return `<div class="segmented" role="group" aria-label="Способ получения">${[
     ['pickup', 'box', 'Самовывоз'],
     ['delivery', 'truck', 'Доставка'],
   ]
@@ -2274,6 +2529,13 @@ function modePicker() {
         `<button type="button" data-mode="${m}" aria-pressed="${state.mode === m}" class="${state.mode === m ? 'active' : ''}">${icon(i)}${n}${m === 'delivery' ? ' +' + money(config.deliveryFee) : ''}</button>`,
     )
     .join('')}</div>`;
+}
+function checkoutField(name, label, placeholder, limit) {
+  const phone = name === 'phone';
+  return `<label for="checkout-${name}">${label}
+   <input id="checkout-${name}" name="${name}" ${phone ? 'type="tel" inputmode="tel"' : ''} autocomplete="off" maxlength="${limit}"
+    enterkeyhint="${phone ? 'done' : 'next'}" placeholder="${placeholder}" value="${escape(checkoutDraft[name])}" required aria-describedby="${name}-error">
+   <span class="field-error" id="${name}-error"></span></label>`;
 }
 function checkout() {
   if (state.cart.length && !canOrder(state))
@@ -2285,13 +2547,59 @@ function checkout() {
     );
   if (!state.cart.length) return empty('Сначала выберем десерты', 'Добавь хотя бы один вкус в корзину.');
   const t = quote(state, useBonus);
-  return `<section class="section page checkout-page">${backTitle('Оформление', '#cart', 'Корзина')}<p class="checkout-note">Демозаказ без оплаты. Используй тестовые данные.</p><div class="checkout-layout"><form id="checkout-form" novalidate><div class="form-section"><h2>Получение</h2>${modePicker()}${state.mode === 'delivery' ? `<label>Адрес доставки<input name="address" autocomplete="off" maxlength="180" placeholder="Улица, дом, квартира" value="${escape(checkoutDraft.address)}" required aria-describedby="address-error"><span class="field-error" id="address-error"></span></label>` : '<small class="pickup-note">Адрес точки появится перед запуском.</small>'}</div><div class="form-section"><div class="form-heading"><h2>Контакты</h2><button type="button" class="text-link" data-action="fill-demo">Заполнить примером</button></div><label>Имя<input name="name" autocomplete="off" maxlength="60" placeholder="Как к тебе обращаться" value="${escape(checkoutDraft.name)}" required aria-describedby="name-error"><span class="field-error" id="name-error"></span></label><label>Телефон<input name="phone" type="tel" inputmode="tel" maxlength="30" value="${escape(checkoutDraft.phone)}" autocomplete="off" placeholder="+7 (999) 123-45-67" required aria-describedby="phone-error"><span class="field-error" id="phone-error"></span></label><details class="comment" ${checkoutDraft.comment ? 'open' : ''}><summary>Комментарий ${icon('plus')}</summary><textarea aria-label="Комментарий" name="comment" maxlength="300" placeholder="Например, это подарок">${escape(checkoutDraft.comment)}</textarea></details></div></form><aside class="order-summary"><h2>Твой заказ</h2>${state.cart.map((l) => `<div class="mini-line"><span>${lineTitle(l)} × ${l.quantity}</span><b>${money(linePrice(l) * l.quantity)}</b></div>`).join('')}${summary(t)}<button class="primary full" type="submit" form="checkout-form">Создать демозаказ · ${money(t.total)}</button></aside></div></section>`;
+  const lines = state.cart
+    .map(
+      (l) =>
+        `<div class="mini-line"><span>${lineTitle(l)}${l.quantity > 1 ? ' × ' + l.quantity : ''}</span><b>${money(linePrice(l) * l.quantity)}</b></div>`,
+    )
+    .join('');
+  return `<section class="section page checkout-page">
+    ${backTitle('Оформление', '#cart', 'Корзина')}
+    <div class="checkout-layout">
+      <form id="checkout-form" novalidate>
+        <div class="form-section">
+          <h2 class="sr">Получение</h2>
+          ${modePicker()}
+          ${state.mode === 'delivery' ? checkoutField('address', 'Адрес доставки', 'Улица, дом, квартира', 180) : '<small class="pickup-note">Адрес точки появится перед запуском.</small>'}
+        </div>
+        <div class="form-section contacts">
+          <div class="form-heading"><h2>Контакты</h2><button type="button" class="text-link" data-action="fill-demo">Заполнить примером</button></div>
+          <small class="checkout-note">Демо без оплаты. Введи тестовые данные.</small>
+          ${checkoutField('name', 'Имя', 'Как к тебе обращаться', 60)}
+          ${checkoutField('phone', 'Телефон', '+7 (999) 123-45-67', 30)}
+          <details class="comment" ${checkoutDraft.comment ? 'open' : ''}><summary>Комментарий ${icon('plus')}</summary><textarea aria-label="Комментарий" name="comment" maxlength="300" placeholder="Например, это подарок">${escape(checkoutDraft.comment)}</textarea></details>
+        </div>
+      </form>
+      <aside class="order-summary">
+        <div class="form-heading"><h2>Твой заказ</h2><a class="back-link" href="#cart">Изменить</a></div>
+        ${lines}${summary(t)}
+        <div class="dock"><button class="primary full" type="submit" form="checkout-form">Создать демозаказ · ${money(t.total)}</button></div>
+      </aside>
+    </div>
+  </section>`;
 }
 function success() {
-  const o = state.orders[0];
-  if (!o) return empty('Пока без заказов', 'Первый вкусный момент ещё впереди.');
-  return `<section class="section success"><div class="success-symbol">${icon('check')}</div><h1>Демозаказ создан</h1><div class="success-details"><span>${o.mode === 'delivery' ? 'Доставка' : 'Самовывоз'}</span><strong>${money(o.total)}</strong><span>+${o.earned} демобонусов</span></div><p>Сохранён только в этом браузере. Деньги не списаны.</p><div class="button-row"><a class="primary" href="${orderRoute(o.id)}">Посмотреть демозаказ</a><a class="secondary" href="#menu">Вернуться к вкусам</a></div></section>`;
+  const id = location.hash.split('/')[1];
+  const o = id ? state.orders.find((order) => order.id === id) : state.orders[0];
+  if (!o) return empty('Заказ не найден', 'Проверь историю заказов в этом браузере.', 'orders', 'К заказам');
+  const photos = [...new Set(o.cart.flatMap((l) => l.items))]
+    .map(byId)
+    .filter((p) => p && p.category !== '18+')
+    .slice(0, 3);
+  return `<section class="section success">
+    <div class="confirmation-photo" aria-hidden="true">${photos.map(photo).join('')}<div class="success-symbol">${icon('check')}</div></div>
+    <h1>Демозаказ создан</h1>
+    <p class="confirmation-id">${escape(o.id)}</p>
+    <dl class="confirmation-summary">
+      <div><dt>Итого</dt><dd>${money(o.total)}</dd></div>
+      <div><dt>Получение</dt><dd>${o.mode === 'delivery' ? 'Доставка' : 'Самовывоз'}</dd></div>
+      <div><dt>Начислено баллов</dt><dd>+${o.earned}</dd></div>
+    </dl>
+    <p class="confirmation-note">Деньги не списаны. Заказ сохранён только в этом браузере.</p>
+    <div class="button-row"><a class="primary" href="${orderRoute(o.id)}">Открыть заказ</a><a class="secondary" href="#menu">В каталог</a></div>
+  </section>`;
 }
+
 function rewards() {
   return `<section class="section page"><div class="club-hero"><div><h1>Бонусы</h1><p>Демобаллы за покупки</p><a class="primary" href="#menu">Выбрать десерты</a></div><div class="loyalty-card"><span>Бонусы ${icon('gift')}</span><strong>${state.balance}<small>демобонусов</small></strong><div><span>${escape(state.name || 'Твоя карта')}</span><b>склад десертов</b></div></div></div><div class="section-heading"><h2>Как работают баллы</h2></div><div class="reward-rules"><article><strong>5%</strong><h3>Возвращаются бонусами</h3><p>В демонстрации — от стоимости десертов после списания бонусов.</p></article><article><strong>1 = 1 ₽</strong><h3>Понятно с первого раза</h3><p>Проверяй начисление на демозаказах и списание в корзине.</p></article><article><strong>до 20%</strong><h3>Оплати бонусами</h3><p>От стоимости десертов. Доставка оплачивается отдельно.</p></article></div><div class="info-note"><strong>Предварительные условия клуба</strong><p>Баланс хранится только на этом устройстве и не имеет денежной стоимости. Окончательные правила программы утвердим перед запуском.</p></div></section>`;
 }
@@ -2442,7 +2750,7 @@ function render() {
   app.innerHTML =
     header() +
     `<main id="main" tabindex="-1">${Object.hasOwn(views, route()) ? views[route()]() : empty('Такой страницы нет', 'Вернёмся к десертам.')}</main>` +
-    footer() +
+    (['checkout', 'success'].includes(route()) ? '' : footer()) +
     bottomNav();
   showcase.attach(app.querySelector?.('.hero'));
   document.title = `Склад десертов — ${{ menu: 'каталог', admin: 'демо админки', offers: 'скидки', collection: 'подборки', gifts: 'подарочные наборы', box: 'собрать коробку', cart: 'корзина', checkout: 'оформление', rewards: 'бонусы', profile: 'профиль', orders: 'история', order: 'детали заказа', delivery: 'доставка и самовывоз' }[route()] || 'десерты'}`;
@@ -2576,7 +2884,7 @@ function openProduct(id, fromHistory = false) {
  <div class="facts">${p.note}</div>
  <p id="caption" aria-live="polite"></p>
  ${pack ? `<div class="contents">${p.contents.map(([name]) => `<div><span>${name}</span> <strong>2 шт.</strong></div>`).join('')}</div><p>${money(p.price / 6)} за банку. Такой же состав в конструкторе стоит ${money(retail)}, в ящике дешевле на ${money(retail - p.price)}.</p>` : ''}
- <details><summary>Состав и аллергены ${icon('plus')}</summary><p>${pack ? 'Клубничный и фисташковый десерты с бисквитом и кремом, шоколадный с муссом и ганашем.' : p.inside}</p><p>Возможные аллергены — ${p.allergens.toLowerCase()}.</p><p>Рецептуры и сроки хранения уточняются.</p></details>
+ <details class="ingredients"><summary>Состав и аллергены ${icon('plus')}</summary><p>${pack ? 'Клубничный и фисташковый десерты с бисквитом и кремом, шоколадный с муссом и ганашем.' : p.inside}</p><p><strong>Возможные аллергены</strong><br>${p.allergens}.</p><small>Рецептура и сроки хранения уточняются.</small></details>
  ${reviewBlock(p)}
  <small>Демо · Фото сгенерированы, цены примерные</small>
  </div><div class="buy"><button class="primary full" ${!available(state, [id]) ? 'disabled' : ''} ${route() === 'box' ? `data-action="add-flavor" data-flavor="${id}" ${boxItems.length === boxSize && changing === null ? 'disabled' : ''}` : `data-add="${id}"`}>${!available(state, [id]) ? 'Нет в наличии' : route() === 'box' && boxItems.length === boxSize && changing === null ? 'Коробка заполнена' : (route() === 'box' ? (changing !== null ? 'Заменить · ' : 'В коробку · ') : 'Добавить за ') + money(p.price)}</button></div>
@@ -2626,6 +2934,7 @@ function selectCollection(key) {
   }
   announce(collections[key].name);
 }
+bindShoppingUI(app, dialog);
 bindTouch(app, dialog, {
   adjacent: (step) => galleryPages[currentPage + step]?.[1],
   turn: (step, drag) => showFrame(currentPage + step, drag),
@@ -2674,6 +2983,20 @@ document.addEventListener('click', (e) => {
   if (d.heroDetail) return openProduct(d.heroDetail);
   if (d.heroAdd) return addProduct(d.heroAdd);
   if (b.hash && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+    if (b.hash === '#cart' && route() === 'menu') {
+      e.preventDefault();
+      openChild('cart');
+      return;
+    }
+    if (
+      b.hash === '#menu' &&
+      route() === 'cart' &&
+      ['menu', 'menu/cases'].includes(window.history?.state?.from)
+    ) {
+      e.preventDefault();
+      window.history.back();
+      return;
+    }
     if (b.classList.contains('back-link')) {
       if (window.history?.state?.from) {
         e.preventDefault();
@@ -2960,9 +3283,18 @@ document.addEventListener('click', (e) => {
       undoLine();
       break;
     case 'fill-demo':
-      Object.assign(checkoutDraft, { name: 'Тест', phone: '+7 000 000 00 00', address: 'Тестовая улица, 1' });
-      render();
-      document.querySelector('input[name=name]')?.focus();
+      for (const [name, value] of Object.entries({
+        name: 'Тест',
+        phone: '+7 (000) 000-00-00',
+        address: 'Тестовая улица, 1',
+      })) {
+        const field = app.querySelector?.('#checkout-form [name="' + name + '"]');
+        if (!field) continue;
+        checkoutDraft[name] = field.value = value;
+        field.setAttribute('aria-invalid', 'false');
+        document.querySelector('#' + name + '-error').textContent = '';
+      }
+      announce('Пример заполнен');
       break;
     case 'stop-changing': {
       const i = changing;
@@ -2975,8 +3307,7 @@ document.addEventListener('click', (e) => {
       closeProduct();
       break;
     case 'cancel-box-edit':
-      resetBoxDraft();
-      location.hash = 'cart';
+      finishBox();
       break;
     case 'reset-search':
       query = '';
@@ -2997,8 +3328,7 @@ document.addEventListener('click', (e) => {
           line.items = [...boxItems];
           line.gift = giftName;
         } else state.cart.push({ id: 'box-' + demoId(), items: [...boxItems], quantity: 1, gift: giftName });
-        resetBoxDraft();
-        location.hash = 'cart';
+        finishBox();
         announce('Состав коробки сохранён');
       }
       break;
@@ -3136,7 +3466,10 @@ document.addEventListener('submit', (e) => {
       }
     }
     if (Object.keys(errors).length) {
-      form.elements[['address', 'name', 'phone'].find((k) => errors[k])].focus();
+      const first = form.elements[['address', 'name', 'phone'].find((k) => errors[k])];
+      first.focus({ preventScroll: true });
+      first.closest?.('label')?.scrollIntoView({ block: 'nearest' });
+      announce('Проверь данные заказа');
       return;
     }
     if (!canOrder(state)) return;
@@ -3160,7 +3493,7 @@ document.addEventListener('submit', (e) => {
     if (editingBoxId) resetBoxDraft();
     checkoutDraft = { name: state.name, phone: '', address: '', comment: '' };
     persist();
-    location.hash = 'success';
+    completeStep('success/' + state.orders[0].id);
   }
 });
 dialog.addEventListener('close', () => {
