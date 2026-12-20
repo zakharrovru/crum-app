@@ -836,7 +836,13 @@ footer p{width:auto;margin:0;text-align:center}
 [data-hero-play] .icon{width:20px;height:20px;stroke-width:2.3}
 [data-hero-play][aria-label="Смотреть видео"] .icon,[data-hero-favorite][aria-pressed=true] .icon{fill:currentColor}
 [data-hero-favorite]{right:var(--inset)}
-.hero-switch{position:absolute;bottom:var(--inset);left:25%;transform:translateX(-50%);display:flex;align-items:center;border-radius:26px;background:var(--glass);color:white}
+.hero-switch{position:absolute;bottom:var(--inset);left:25%;transform:translateX(-50%);display:flex;align-items:center;border-radius:26px;background:#38332f;color:white}
+@supports ((backdrop-filter:blur(8px)) or (-webkit-backdrop-filter:blur(8px))){
+ .hero-switch{background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+}
+@media(prefers-reduced-transparency:reduce){
+ .hero-switch{background:#38332f;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
 [data-hero-prev] svg{transform:rotate(180deg)}
 .hero-switch svg{height:18px;width:18px;stroke-width:2.25}
 .hero-dots{display:flex;align-items:center;gap:5px}
