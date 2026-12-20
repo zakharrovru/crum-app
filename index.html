@@ -11,8 +11,6 @@
 
 <style>*{box-sizing:border-box}
 :root{--paper:#fff;--text:#171614;--muted:#67645f;--pale:#f5f4f2;--line:#e6e4e0;--gap:clamp(14px,3vw,40px);--width:1160px;color:var(--text);background:var(--paper);font:100%/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
-:root[data-theme=cream]{--paper:#fffdfa;--pale:#f7f3ed}
-:root[data-theme=cocoa]{--paper:#f9f6f3;--pale:#eee9e3}
 body,h1,h2,h3,p,dl,dd,ul{margin:0}
 body{min-width:280px}
 button,input,textarea{font:inherit;color:inherit;border:0;border-radius:0;background:none;padding:0}
@@ -72,9 +70,9 @@ footer a:hover,.back-link:hover,.text-link:hover{text-decoration:underline}
 .categories{gap:clamp(14px,2.6vw,36px)}
 .categories>*{flex-shrink:0;color:var(--muted);display:grid;align-items:center;place-content:center;min-height:44px;font-size:1.05rem;border-bottom:2px solid transparent}
 .categories>[aria-pressed=true],.categories>*:hover,.gallery-switch [aria-pressed=true]{color:var(--text);border-color:currentColor;font-weight:600}
-.segmented,.size-picker,.theme-picker{display:flex;background:var(--pale);border-radius:14px;gap:3px;padding:4px}
-.segmented button,.size-picker button,.theme-picker button{border-radius:11px;display:flex;justify-content:center;align-items:center;gap:6px;min-height:44px;flex:1;font-size:.94rem;font-weight:550;padding:0 13px}
-[aria-pressed=true]:is(.segmented *,.size-picker *,.theme-picker *){background:var(--text);color:white}
+.segmented,.size-picker{display:flex;background:var(--pale);border-radius:14px;gap:3px;padding:4px}
+.segmented button,.size-picker button{border-radius:11px;display:flex;justify-content:center;align-items:center;gap:6px;min-height:44px;flex:1;font-size:.94rem;font-weight:550;padding:0 13px}
+[aria-pressed=true]:is(.segmented *,.size-picker *){background:var(--text);color:white}
 .segmented .icon{width:19px}
 #search{margin:0 0 22px}
 .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px}
@@ -119,7 +117,6 @@ body:has(dialog[open]){overflow:hidden}
 #gallery.pack{display:grid;align-items:center;aspect-ratio:1}
 .gallery-switch{display:flex;justify-content:center;gap:20px}
 .gallery-switch button{font-size:.92rem;border-bottom:2px solid transparent;min-height:46px;color:var(--muted)}
-#caption{font-size:.87rem;text-align:center;margin:12px 0 0;min-height:2.8em;color:var(--muted)}
 .dialog-copy{padding:54px 28px 24px 12px}
 .dialog-copy h2{font-size:1.95rem}
 .dialog-copy p,.page>p{margin:16px 0}
@@ -139,7 +136,7 @@ details[open] summary .icon{transform:rotate(45deg)}
 .page-heading{margin-bottom:30px}
 .page-heading p{margin-top:9px}
 .back-link{margin-bottom:12px;color:var(--muted)}
-.gift-grid,.checkout-layout,.box-layout,.profile-layout,.delivery-layout,.club-hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,66px);align-items:start}
+.gift-grid,.checkout-layout,.box-layout,.delivery-layout,.club-hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,66px);align-items:start}
 .gift-grid article h2{margin-top:15px}
 .gift-grid p{margin-top:6px}
 .gift-grid ul{list-style:none;margin:18px 0;padding:0}
@@ -163,13 +160,13 @@ details[open] summary .icon{transform:rotate(45deg)}
 .cart-item>.shot{aspect-ratio:1}
 .edit-box{display:flex;font-size:.87rem}
 .cart-items{margin-bottom:18px}
-.fulfillment,.order-summary,.profile-settings,.form-section,.delivery-facts,.receipt-heading{margin-top:24px}
-.order-summary,.profile-settings{border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:0}
-.order-summary h2,.fulfillment h2,.form-section h2,.profile-settings h2,.delivery-facts h2{margin-bottom:15px}
+.fulfillment,.order-summary,.form-section,.delivery-facts,.receipt-heading{margin-top:24px}
+.order-summary{border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:0}
+.order-summary h2,.fulfillment h2,.form-section h2,.delivery-facts h2{margin-bottom:15px}
 .order-summary dl>div,.mini-line,.delivery-note dl>div,.success-details{display:flex;justify-content:space-between;gap:10px;margin:10px 0}
 .mini-line b,.order-summary dd{white-space:nowrap}
 .total{font-weight:700;font-size:1.16rem;border-top:1px solid var(--line);padding-top:12px}
-.earn-line,.demo-note,.fulfillment p,.form-section>p,.profile-settings p,.orders small,.delivery-facts p{font-size:.9rem;margin:14px 0}
+.earn-line,.demo-note,.fulfillment p,.form-section>p p,.orders small,.delivery-facts p{font-size:.9rem;margin:14px 0}
 input:not([type=checkbox]),textarea{display:block;border:1px solid #87837e;border-radius:12px;width:100%;padding:13px 14px;background:white;margin:7px 0;font-size:1rem;font-weight:400}
 label{display:block;font-weight:600;margin:16px 0}
 .bonus-toggle{display:flex;gap:8px;align-items:center}
@@ -181,14 +178,11 @@ label{display:block;font-weight:600;margin:16px 0}
 .success-symbol{background:var(--pale);margin-bottom:20px}
 .button-row,.success-details,.order-bottom,.order-top{flex-wrap:wrap}
 .profile-links a{min-height:68px}
-.profile-settings{overflow-wrap:anywhere}
 .delivery-option{width:100%;text-align:left}
 .delivery-option strong,.delivery-option b,.delivery-option span span{display:block}
 .delivery-option span span{color:var(--muted);margin:6px 0}
 .choice-mark{border:1px solid var(--line)}
 .selected .choice-mark,.loyalty-card{background:var(--text);color:#fff}
-.profile-settings h3{margin-top:28px}
-.profile-settings .danger{margin-top:18px}
 .loyalty-card strong,.reward-rules strong{display:block;font-size:2.2rem;margin:18px 0}
 .loyalty-card small{color:white}
 .reward-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -243,8 +237,6 @@ label{display:block;font-weight:600;margin:16px 0}
  .gallery-top button{top:4px;right:10px}
  #gallery{max-width:min(40dvh,390px);margin:auto}
  #gallery.pack{aspect-ratio:1.5;max-width:min(58dvh,460px)}
- #caption{min-height:0;margin-top:7px}
- #caption:empty{margin-top:0}
  .gift-grid,.reward-rules{grid-template-columns:minmax(0,1fr)}
  .gift-grid .show .shot{aspect-ratio:1.18;background-size:200% auto;background-position:var(--x) center}
  .gift-grid h2{font-size:1.4rem}
@@ -253,7 +245,7 @@ label{display:block;font-weight:600;margin:16px 0}
  .case h2{font-size:1.2rem}
  .case .price{grid-row:1/3;grid-column:2;margin-top:0;gap:10px}
  .case .offer{grid-column:1/-1;font-size:.92rem}
- .order-summary,.profile-settings{padding:16px}
+ .order-summary{padding:16px}
  .receipt-items article{gap:9px}
  .receipt-items article>strong{white-space:nowrap}
  .receipt-items article .shot{width:50px}
@@ -281,12 +273,11 @@ label{display:block;font-weight:600;margin:16px 0}
  .price .quantity{gap:0;font-size:.93rem}
  .heart{top:0;right:0}
  .heart .icon{width:29px;height:29px}
- .order-summary .primary,.profile-settings button{font-size:.96rem}
+ .order-summary .primary button{font-size:.96rem}
  .cart-item{gap:6px 11px}
- .theme-picker button{padding:0 4px}
  .case .price{gap:6px}
  .gift-page .build,.build{padding:16px}
- .profile-settings,.receipt-status{padding:16px}
+ .receipt-status{padding:16px}
  .box-flavors article{gap:10px}
  .mini-shot,.cart-item>.shot,.mosaic{width:64px}
  .success-details{gap:6px}
@@ -304,8 +295,7 @@ label{display:block;font-weight:600;margin:16px 0}
 .gift-jump{display:flex;gap:10px;margin:0 0 18px;flex-wrap:wrap}
 .gift-jump button,.gift-jump a{padding:11px 15px;min-height:44px;font-size:.94rem;background:var(--pale);border-radius:12px;font-weight:550}
 .gift-jump .current{background:var(--text);color:#fff}
-.gift-jump button[data-preset]{background:none;text-decoration:underline;text-underline-offset:4px}
-@media(min-width:701px){.gift-jump button[data-jump]{display:none}.gift-jump button[data-preset]{padding-left:0}}
+@media(min-width:701px){.gift-jump button[data-jump]{display:none}}
 @media(max-width:700px){
  .gift-jump{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:4px;margin-bottom:12px}
  .gift-jump button{padding:6px;font-size:clamp(.8rem,3.6vw,.95rem)}
@@ -349,8 +339,6 @@ footer a{min-height:44px;display:grid;align-items:center}
 .categories{justify-content:space-between;gap:16px}
 .return-nav{background:var(--paper);margin-bottom:8px}
 .return-nav .categories{max-width:680px;margin:0}
-.return-nav .back-link{display:flex;width:fit-content;min-height:44px;margin:2px 0;text-decoration:none;gap:3px;color:var(--text)}
-.return-nav .icon{transform:rotate(180deg);margin-left:-5px;width:19px}
 .shortcuts{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .shortcuts a{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:52px;background:var(--pale);border-radius:12px;font-weight:550;padding:10px 16px}
 .shortcuts .icon:last-child{margin-left:auto;width:17px;color:var(--muted)}
@@ -368,7 +356,6 @@ footer a{min-height:44px;display:grid;align-items:center}
 .success-details{margin-top:22px}
 .cart-item .icon-button{align-self:start}
 .cart-item .quantity{justify-self:start}
-.theme-picker button{flex:1 0 auto}
 .bonus-toggle{min-height:48px}
 .bonus-toggle input{flex-shrink:0}
 #discount-form{border-block:1px solid var(--line);padding:4px 0}
@@ -390,14 +377,11 @@ dialog{scroll-padding-block:56px calc(86px + var(--safe))}
 .reviews input:checked+span{color:white;background:var(--text)}
 .reviews input:focus-visible+span{outline:3px solid #876231}
 .reviews .icon{width:17px;height:17px}
-#caption{margin:6px 0;min-height:2.8em;line-height:1.4;text-wrap:balance}
-#caption:empty{margin:6px 0}
-#caption:empty:after{content:'Листай фото, чтобы увидеть детали'}
 /* Demo workspace and offers */
 .desk,.deals{max-width:780px}
-.desk nav,.collections{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
-.desk nav a,.collections a{display:flex;justify-content:center;align-items:center;min-height:46px;padding:6px 12px;font-size:.96rem;border-radius:12px;background:var(--pale)}
-.desk nav a[aria-current],.collections a[aria-current]{background:var(--text);color:white;font-weight:600}
+.desk nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+.desk nav a{display:flex;justify-content:center;align-items:center;min-height:46px;padding:6px 12px;font-size:.96rem;border-radius:12px;background:var(--pale)}
+.desk nav a[aria-current]{background:var(--text);color:white;font-weight:600}
 .desk-content h2,.deals h2{font-size:1.23rem}
 .ticket,.deals article{border-top:1px solid var(--line);padding:22px 0}
 .ticket p,.desk-content p,.deals article p{margin-top:6px}
@@ -438,7 +422,6 @@ select{display:block;min-height:48px;margin-top:8px;background:var(--paper);colo
  .return-nav{position:sticky;top:0;box-shadow:10px 0 0 var(--paper),-10px 0 0 var(--paper);z-index:3;padding-top:env(safe-area-inset-top);border-bottom:1px solid var(--line);margin:0 0 14px}
  html:has(.return-nav){scroll-padding-top:calc(98px + env(safe-area-inset-top))}
  .box-page,.gift-page{margin-top:0}
- .profile-page .theme-picker{flex-wrap:wrap}
  .header{padding-top:0;margin-top:env(safe-area-inset-top)}
  .section-heading{margin-block:16px 12px}
  .box-slots{margin-top:10px}
@@ -468,8 +451,6 @@ select{display:block;min-height:48px;margin-top:8px;background:var(--paper);colo
  .buy{margin-top:auto}
  .desk nav{gap:5px;flex-wrap:nowrap}
  .desk nav a{padding:6px;flex:1;font-size:clamp(.82rem,3.65vw,1rem)}
- .collections{gap:6px}
- .collections a{font-size:.9rem;flex:1;padding-inline:8px;text-align:center}
  .case .price{flex-direction:column;align-items:end;gap:4px}
  .case .savings{grid-column:1/-1}
  .shortcuts a{font-size:.92rem;gap:6px;padding:10px}
@@ -493,7 +474,6 @@ select{display:block;min-height:48px;margin-top:8px;background:var(--paper);colo
  .price{gap:0}
  .price .quantity span{min-width:18px}
  .desk .order-top h2{font-size:1.15rem}
- .profile-settings button{padding-inline:5px}
 }
 @media(max-width:375px){
  .categories>*{font-size:.86rem}
@@ -516,7 +496,8 @@ select{display:block;min-height:48px;margin-top:8px;background:var(--paper);colo
 @media(prefers-reduced-motion:no-preference){
  dialog[open]{animation:sheet-in .23s var(--ease)}
  dialog[open]::backdrop{animation:shade-in .2s ease-out}
- .gift-grid .chosen .show,.collection-page .product-grid{animation:pick-in .21s var(--ease)}
+ .gift-grid .chosen .show,.collection-results{animation:section-in .19s var(--ease)}
+ @keyframes section-in{from{opacity:.78;transform:translateX(var(--enter-x,0))}to{opacity:1;transform:none}}
 }
 @keyframes sheet-in{from{transform:translateY(7%);opacity:.55}to{transform:translateY(0);opacity:1}}
 @keyframes shade-in{from{opacity:0}to{opacity:1}}
@@ -533,8 +514,8 @@ select{display:block;min-height:48px;margin-top:8px;background:var(--paper);colo
 #app{container-type:inline-size}
 
 .product-grid>*,.gift-jump>*,.desk-content,.delivery-option>*,.profile-bonus>*,.reward-rules>*,.desk nav a,.delivery-note dd,.mini-line>*,.box-flavors article>*{min-width:0}
-.segmented button,.size-picker button,.theme-picker button,.profile-bonus,.delivery-note,.delivery-option,.reward-rules,.box-slots+p,.gift-actions,.desk nav,.inventory,.collections,.shortcuts,.button-row,.cart-item,.form-section,.profile-links,.success,.mini-line{overflow-wrap:anywhere}
-.segmented button,.size-picker button,.theme-picker button{min-width:0}
+.segmented button,.size-picker button,.profile-bonus,.delivery-note,.delivery-option,.reward-rules,.box-slots+p,.gift-actions,.desk nav,.inventory,.collections,.shortcuts,.button-row,.cart-item,.form-section,.profile-links,.success,.mini-line{overflow-wrap:anywhere}
+.segmented button,.size-picker button{min-width:0}
 .profile-bonus{flex-wrap:wrap}
 .reward-rules strong,.loyalty-card strong{font-size:min(2.2rem,12vw)}
 .reward-rules{grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr))}
@@ -576,8 +557,6 @@ select{display:block;min-height:48px;margin-top:8px;background:var(--paper);colo
  .price .quantity span{min-width:1.2em}
  #discount-form>div{display:block}
  .profile-bonus{display:block}
- .profile-bonus strong,.profile-bonus small{display:block}
- .profile-bonus>.icon{display:none}
  .return-nav{position:static}
  .box-total strong{font-size:.8rem}
  .totals dd,.mini-line b{white-space:normal}
@@ -586,7 +565,6 @@ select{display:block;min-height:48px;margin-top:8px;background:var(--paper);colo
  .delivery-option{flex-wrap:wrap}
  .delivery-option span:first-of-type{flex-basis:55%}
  .gift-grid li{flex-wrap:wrap}
- .collections{display:grid;grid-template-columns:1fr}
  .case .copy{display:flex}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -600,19 +578,227 @@ select{display:block;min-height:48px;margin-top:8px;background:var(--paper);colo
 .gift-grid .gift-actions button,.box-buy button{font-weight:600}
 .gift-grid .gift-actions .primary{white-space:normal}
 @media(max-width:850px){
- .return-nav .back-link{font-size:.94rem}
  .shop .categories [aria-pressed=true],.return-nav .categories [aria-pressed=true],.categories [aria-current=page]{font-weight:650}
  .box-slots button{scroll-margin-top:44px}
  .price .quantity{border-radius:24px}
 }
 @media(max-width:350px){
- .categories,.return-nav .categories{gap:1px;letter-spacing:-.015em}
+ .categories,.return-nav .categories{gap:1px;margin-inline:calc(-1 * var(--gap));letter-spacing:-.015em}
+ .categories>:nth-last-child(2){padding-right:6px}
  .categories>*{font-size:.8rem}
 }
 .info-note{overflow-wrap:anywhere}
 .loyalty-card>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px}
 .loyalty-card>div b{font-size:.92rem}
 @media(max-width:350px){.categories>*{letter-spacing:-.018em}}
+/* Shared secondary-screen navigation. Keep the shop header on the shop. */
+.screen-title{display:flex;align-items:center;gap:7px;min-width:0;margin:0 0 22px}
+.screen-title h1{letter-spacing:-.035em;overflow-wrap:anywhere}
+.screen-title .back-link{min-width:44px;height:44px;margin:0 0 0 -11px;display:inline-grid;place-items:center;color:var(--text);padding:0;flex:none}
+.screen-title .back-link .icon{transform:rotate(180deg);width:24px;height:24px;margin:0;stroke-width:2}
+.return-nav .screen-title{margin-bottom:4px}
+.return-nav .categories{max-width:630px}
+.return-nav{padding-bottom:8px;margin-bottom:22px;border:0;box-shadow:none}
+.return-nav .back-link{margin:0 0 0 -11px}
+main .page{margin-bottom:32px}
+footer{font-size:.82rem;justify-content:center;padding:18px 0;margin-top:18px;border:0}
+footer p{width:auto;margin:0;text-align:center}
+[hidden]{display:none!important}
+.unit-controls{display:flex;align-items:center}
+.product-card .heart{background:none}
+.heart[aria-pressed="true"] .icon{fill:currentColor}
+.product-card:not(.case) .copy h2 button{font-weight:600;text-wrap:pretty}
+.case .copy h2{font-size:1.26rem}
+.case .savings{line-height:1.55}
+.case .offer{font-size:.96rem}
+.build small{font-size:.86rem}
+.shortcuts a{background:none;border-block:1px solid var(--line);border-radius:0;padding-inline:0}
+.shortcuts .icon:first-child{width:20px}
+.shortcuts .icon:last-child{opacity:.85}
+.collections{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;gap:clamp(18px,4.6vw,32px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;margin:0 0 24px}
+.collections::-webkit-scrollbar{display:none}
+.collections a,.collections a[aria-current]{box-sizing:border-box;flex:none;white-space:nowrap;color:var(--muted);background:transparent;font-size:1rem;font-weight:500;text-align:left;min-height:46px;display:flex;align-items:center;scroll-snap-align:start;letter-spacing:-.015em;padding:0;border-radius:0;border-bottom:2px solid transparent}
+.collections a[aria-current]{color:var(--text);font-weight:650;border-color:currentColor}
+.collections a:focus-visible,.categories>*:focus-visible{outline-offset:-3px}
+.collection-page .build{background:var(--pale);font-size:1rem;font-weight:550;padding:16px 17px;margin:0 0 24px}
+.collection-page .build .icon:last-child{color:var(--muted);width:18px}
+.collection-results,.gift-grid .show{touch-action:pan-y pinch-zoom}
+.gift-page .gift-jump{align-items:stretch;margin-bottom:20px}
+.gift-page .gift-jump .build{margin:0;background:var(--pale);text-decoration:none;justify-content:center;text-align:center}
+.gift-grid .chosen .show{margin-bottom:18px}
+.gift-grid article ul{margin:10px 0 0}
+.gift-grid article li{padding:4px 0;margin:0;font-size:1rem}
+.gift-grid li b{font-weight:550}
+.gift-grid p{font-size:.94rem;color:var(--muted);font-weight:450}
+.gift-jump button{line-height:1.3}
+.gift-actions{margin-top:20px}
+.gift-actions .secondary{max-width:45%;text-wrap:balance}
+.gift-jump [data-preset]{white-space:nowrap}
+.gift-page .gift-grid .show .shot{aspect-ratio:1.24}
+.box-page .edit-warning{margin:12px 0 20px}
+.box-slots{margin:20px 0 12px}
+.box-tip{font-size:.92rem;line-height:1.38}
+.box-flavors article{gap:12px}
+.box-flavors h3{font-weight:600}
+.box-flavors p{margin-bottom:0}
+.box-flavors h2{font-size:1.22rem}
+.box-total{padding-left:3px}
+.box-total small{font-size:.87rem}
+.box-page .box-buy button,.order-summary .dock .primary{min-height:52px}
+.box-total strong{font-size:1.16rem}
+.profile-page,.collection-page,.page.deals,.delivery-page,.receipt-page{max-width:780px}
+.profile-page{max-width:590px}
+.profile-page h1{margin-bottom:24px}
+.profile-bonus{display:flex;align-items:center;gap:14px;min-height:74px;margin:0 0 16px;padding:18px 16px;background:var(--pale);border-radius:16px}
+.profile-bonus span{display:flex;align-items:center;gap:12px}
+.profile-bonus strong{flex:1;text-align:right;font-size:1.27rem;line-height:1.2}
+.profile-links a,.preferences summary{font-size:1.03rem;font-weight:500;display:flex;align-items:center;gap:16px;min-height:64px;padding:13px 4px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.profile-links .icon,.profile-bonus .icon,.preferences .icon{width:22px;height:22px}
+.profile-links .icon:last-child,.profile-bonus>.icon,.preferences summary .icon:last-child{width:18px;color:var(--muted)}
+.preferences{border:none}
+.preferences summary span{flex:1}
+.preferences[open] summary .icon:first-child{transform:none}
+.preferences[open] summary .icon:last-child{transform:rotate(90deg)}
+.service-links{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:22px 4px 0}
+.service-links a{display:flex;align-items:center;min-height:44px;color:var(--muted);font-size:.94rem}
+#profile-form{padding-bottom:18px}
+.form-heading,.cart-page .page-heading{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;justify-content:space-between}
+.cart-page .page-heading{margin-bottom:12px}
+.cart-page .page-heading a{display:flex;align-items:center;min-height:44px;gap:2px;font-size:.96rem;color:var(--muted)}
+.cart-page .page-heading .icon{width:18px}
+.cart-description h3,.cart-item .quantity{font-weight:600}
+.cart-description p{line-height:1.5;margin:6px 0}
+.cart-item .icon-button{margin:-10px -6px 0 0}
+.cart-item{padding:22px 0;gap:8px 14px}
+.cart-items{margin-bottom:26px}
+.fulfillment h2,.form-section h2,.order-summary h2{font-size:1.24rem}
+.cart-page .order-summary,.checkout-page .order-summary{border:none;border-radius:0;padding:0}
+#discount-form{padding:0 0 6px;border:0}
+#discount-form>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+#discount-form button{white-space:nowrap;overflow-wrap:normal;min-width:max-content}
+#discount-form small{margin:2px 0}
+.promo-disclosure{margin-top:16px}
+.form-heading{margin-bottom:10px}
+.form-heading h2{margin:0}
+.form-heading button{font-weight:500;text-decoration:none;color:var(--muted)}
+.checkout-page .screen-title{margin-bottom:10px}
+.checkout-page .checkout-note{margin:0 0 24px;font-size:.94rem}
+.checkout-page .pickup-note{margin-top:10px}
+.checkout-page .form-section:first-child{margin:0}
+.checkout-page label{font-weight:550}
+.form-section .comment{margin-top:24px}
+.promo-disclosure summary,.comment summary{font-weight:500;align-items:center}
+.earn-line{display:flex;align-items:center;gap:6px}
+.earn-line .icon{width:18px}
+.facts{font-weight:500;color:var(--muted);font-size:.96rem;margin-top:6px}
+#gallery{position:relative;isolation:isolate;touch-action:pan-y pinch-zoom}
+#gallery .outgoing{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:0}
+#gallery .shot{border-radius:0}
+.gallery-switch{gap:22px;margin-top:6px}
+.gallery-switch button{font-size:.925rem;white-space:nowrap}
+.dialog-copy small{font-size:.82rem;margin:16px 0 6px}
+.dialog-copy>p{line-height:1.44;min-height:2.88em;margin:13px 0 18px;text-wrap:pretty}
+.dialog-copy summary{font-weight:550}
+#frame-index{min-width:60px;font-variant-numeric:tabular-nums}
+@media(min-width:701px){
+ .gift-page .gift-jump .build{width:auto;padding:12px 22px}
+ .gift-actions button{padding-inline:14px}
+}
+@media(max-width:850px){
+ .header.interior{display:none}
+ main:has(.page,.success,.empty){padding-top:env(safe-area-inset-top)}
+ main .page{margin-top:18px;margin-bottom:6px}
+ .cart-page .order-summary,.checkout-page .order-summary{padding-top:8px}
+ .return-nav{margin:0 calc(-1 * var(--gap)) 16px;padding:env(safe-area-inset-top) var(--gap) 0;box-shadow:none}
+ .return-nav .screen-title{min-height:50px;margin-bottom:1px}
+ main:has(.return-nav){padding-top:0}
+ main:has(.return-nav) .page{margin-top:6px}
+ html:has(.return-nav){scroll-padding-top:calc(106px + env(safe-area-inset-top))}
+ .return-nav h1,.screen-title h1{font-size:1.46rem;letter-spacing:-.032em}
+ .screen-title{gap:2px}
+ .gift-page .gift-grid .show{max-width:min(100%,45dvh)}
+ .gift-actions{margin-top:0}
+ .shop .filters{margin-bottom:13px}
+ .shop .categories{margin-top:5px}
+ .product-grid{row-gap:22px}
+ .product-card:not(.case){gap:5px}
+ .product-card .copy .portion{margin-bottom:2px}
+ .product-card .portion{margin-top:0;font-size:.9rem}
+ .product-card .price{margin-top:auto}
+ .product-card .case{gap:14px}
+ .profile-page,.orders-page{padding-top:7px}
+ .profile-page .profile-bonus strong{display:block}
+ .profile-page .profile-bonus>.icon{display:block}
+}
+@media(max-width:700px){
+ .collection-page,.gift-grid{overflow-x:clip;overflow-clip-margin:10px}
+ .gallery-top{touch-action:none;cursor:grab}
+ .gallery-top:active{cursor:grabbing}
+ .grabber{width:40px;height:5px;background:#cecbc6;position:absolute;left:50%;transform:translateX(-50%);border-radius:4px;top:12px}
+ dialog{overscroll-behavior-y:contain}
+ .gallery-top,.buy{background:var(--paper)}
+ .dialog-copy{padding-top:14px}
+ .gift-page .gift-jump .build{width:100%;grid-column:auto;padding:6px}
+ .gift-actions .secondary{flex:0 1 37%}
+ .gift-grid .gift-actions .primary{white-space:nowrap}
+ #gallery{max-width:min(37dvh,360px)}
+ .gallery-switch{gap:clamp(14px,5vw,24px)}
+ .box-layout{gap:28px}
+ .box-page .size-picker{padding:3px}
+ .box-page .box-tip{min-height:1.4em}
+ .box-slots>div{max-width:112px}
+ .collections,.collections a{scrollbar-width:none}
+ .collections{justify-content:space-between;gap:14px;margin:0 0 21px}
+ .collections a,.collections a[aria-current]{font-size:.94rem;min-height:44px}
+ .collection-page .screen-title{margin-bottom:9px}
+ .collection-page .build{margin-bottom:20px}
+ .collection-page .product-grid{column-gap:14px}
+ .case .copy h2 button{margin:0}
+ .bottom-nav{padding-block:9px calc(8px + var(--safe))}
+ .box-buy button,.gift-actions button,.order-summary .dock .primary{padding:12px 10px;font-size:.975rem}
+}
+@media(max-width:520px){
+ .product-grid{column-gap:14px}
+ .product-card:not(.case) .copy h2{font-size:clamp(.93rem,4.05vw,1.08rem);letter-spacing:-.028em}
+ .product-card:not(.case) .copy h2 button{line-height:1.22}
+ .price strong{font-size:1.1rem}
+ .copy .portion{font-size:.86rem}
+ .gift-jump button,.gift-jump button.build{font-size:.9rem}
+}
+@media(max-width:375px){
+ .product-grid,.collection-page .product-grid{column-gap:12px}
+ .gift-actions button,.order-summary .dock .primary{font-size:.9rem}
+ .gift-jump button,.gift-jump button.build{font-size:.84rem}
+ .collections{gap:10px}
+ .collections a,.collections a[aria-current]{font-size:.89rem}
+ .return-nav .screen-title h1,.screen-title h1{font-size:1.32rem}
+ .box-page .box-tip{font-size:.88rem;min-height:2.8em}
+ .form-heading h2,.form-heading button{margin:0}
+}
+@media(max-height:660px) and (max-width:700px){
+ .gift-page .gift-grid .show{max-width:33dvh}
+ .gift-page .gift-grid .chosen .show{margin:0 auto 10px}
+ .gift-grid article ul{margin:4px 0}
+ .gift-grid article li{padding-block:2px;font-size:.92rem}
+ .gift-grid p{margin-top:5px;font-size:.9rem}
+ .gift-page .gift-jump{margin-bottom:12px}
+ .box-page .box-layout{gap:18px}
+ .box-slots{margin:14px 0 10px}
+ .return-nav{margin-bottom:10px}
+ .return-nav .screen-title{min-height:44px}
+ #gallery{max-width:min(36dvh,260px)}
+}
+@container(max-width:18rem){
+ .collections{justify-content:flex-start}
+ .gift-page .gift-jump .build{grid-column:1/-1;white-space:normal}
+ .gift-grid .gift-actions .primary{white-space:normal}
+ #discount-form>div{display:flex;flex-direction:column;align-items:stretch}
+ #discount-form button{min-width:0;white-space:normal}
+ .profile-page .profile-bonus{flex-wrap:wrap}
+ .profile-page .profile-bonus>.icon{display:none}
+ .gift-jump button,.gift-jump button.build{font-size:.77rem}
+}
+
 </style>
 </head>
 <body>
@@ -774,7 +960,8 @@ const presets = {
   him: { name: 'Для него', image: 'gifts1', items: ['cocoa180', 'mango180', 'pistachio', 'cocoa180'] },
 };
 
-const money = n => new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0}).format(n);
+const prices = new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0});
+const money = n => prices.format(n);
 // Demo IDs only. Real order IDs will be assigned by the server.
 const demoId=()=>globalThis.crypto?.randomUUID?.()??`${Date.now().toString(36)}-${Math.random().toString(36).slice(2,12)}`;
 function validItems(items){return Array.isArray(items)&&items.length>0&&items.every(id=>!!byId(id));}
@@ -936,7 +1123,6 @@ const defaults = () => ({
   promo: '',
   balance: 0,
   name: '',
-  theme: 'white',
   mode: 'pickup',
 });
 function readState() {
@@ -984,7 +1170,6 @@ function readState() {
         : [],
       balance: Number.isFinite(v.balance) ? Math.max(0, Math.floor(v.balance)) : 0,
       name: typeof v.name === 'string' ? v.name.slice(0, 60) : '',
-      theme: ['white', 'cream', 'cocoa'].includes(v.theme) ? v.theme : 'white',
       mode: v.mode === 'delivery' ? 'delivery' : 'pickup',
     };
   } catch {
@@ -1006,7 +1191,7 @@ function clearState() {
   return defaults();
 }
 
-const paths={sale:'M5 19 19 5 M10 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0 M20 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0',collection:'m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z M4 2v4 M2 4h4',menu:"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",bag:'M5 7h14l1 14H4L5 7Z M9 8V6a3 3 0 0 1 6 0v2',cookie:'M20.5 12a4 4 0 0 1-4-4 4 4 0 0 1-4-4A8.5 8.5 0 1 0 20.5 12Z M8 9h.01 M7 14h.01 M12 16h.01 M12 11h.01',box:'m3 7 9-4 9 4-9 4-9-4Z M3 7v10l9 4 9-4V7 M12 11v10 M7.5 5l9 4',heart:'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z',user:'M20 21v-2a7 7 0 0 0-14 0v2 M17 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',gift:'M3 8h18v4H3z M5 12v9h14v-9 M12 8v13 M12 8H7a3 3 0 1 1 3-3l2 3Z M12 8h5a3 3 0 1 0-3-3l-2 3Z',pin:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',search:'M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z',plus:'M12 5v14 M5 12h14',minus:'M5 12h14',close:'m6 6 12 12 M6 18 18 6',check:'m5 12 4 4L19 6',clock:'M12 8v5l3 2 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z',truck:'M1 5h13v12H1z M14 9h4l4 4v4h-8 M8 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z M20 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',receipt:'M5 3h14v19l-3-2-4 2-4-2-3 2V3Z M8 8h8 M8 12h8 M8 16h4',chevron:'m9 5 7 7-7 7',star:'m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z'};
+const paths={settings:'M4 7h5m4 0h7M4 17h10m4 0h2M13 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0',sale:'M5 19 19 5 M10 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0 M20 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0',collection:'m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z M4 2v4 M2 4h4',menu:"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",bag:'M5 7h14l1 14H4L5 7Z M9 8V6a3 3 0 0 1 6 0v2',cookie:'M20.5 12a4 4 0 0 1-4-4 4 4 0 0 1-4-4A8.5 8.5 0 1 0 20.5 12Z M8 9h.01 M7 14h.01 M12 16h.01 M12 11h.01',box:'m3 7 9-4 9 4-9 4-9-4Z M3 7v10l9 4 9-4V7 M12 11v10 M7.5 5l9 4',heart:'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z',user:'M20 21v-2a7 7 0 0 0-14 0v2 M17 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',gift:'M3 8h18v4H3z M5 12v9h14v-9 M12 8v13 M12 8H7a3 3 0 1 1 3-3l2 3Z M12 8h5a3 3 0 1 0-3-3l-2 3Z',pin:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',search:'M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z',plus:'M12 5v14 M5 12h14',minus:'M5 12h14',close:'m6 6 12 12 M6 18 18 6',check:'m5 12 4 4L19 6',clock:'M12 8v5l3 2 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z',truck:'M1 5h13v12H1z M14 9h4l4 4v4h-8 M8 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z M20 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',receipt:'M5 3h14v19l-3-2-4 2-4-2-3 2V3Z M8 8h8 M8 12h8 M8 16h4',chevron:'m9 5 7 7-7 7',star:'m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z'};
 const icon=(name,cls='')=>`<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]||paths.cookie}"/></svg>`;
 
 
@@ -1085,6 +1270,182 @@ function desk(state, photo, key) {
  <div class="desk-content">${views[current](state, photo)}</div></section>`;
 }
 
+// Use the browser's vertical scroll and system edge gestures. Only the sheet handle,
+// a horizontal photo drag or an intentional downward pull at the top take over.
+const quiet = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const easing = 'cubic-bezier(.2,.78,.22,1)';
+
+function settle(el, from, to, duration) {
+  if (!el?.animate || quiet()) return;
+  return el.animate([{ transform: from }, { transform: to }], { duration, easing });
+}
+const horizontal = (x) => 'translate3d(' + x + 'px,0,0)';
+const vertical = (y) => 'translate3d(0,' + y + 'px,0)';
+
+function movePhoto(panel, visual, step, drag = 0) {
+  const old = panel.firstElementChild;
+  if (!step || !old || quiet()) {
+    panel.innerHTML = visual;
+    return;
+  }
+  const width = panel.clientWidth;
+  const shift = Math.sign(step) * width;
+  panel.innerHTML = visual;
+  const incoming = panel.firstElementChild;
+  if (!old.animate || !width) return;
+  const outgoing = old.cloneNode(false);
+  outgoing.classList.add('outgoing');
+  outgoing.setAttribute('aria-hidden', 'true');
+  outgoing.removeAttribute('role');
+  // The previous frame must stay outside the viewport even when the browser
+  // defers finish events, e.g. after switching apps during the animation.
+  outgoing.style.transform = horizontal(-shift);
+  panel.append(outgoing);
+  const ms = drag ? 155 : 210;
+  settle(incoming, horizontal(shift + drag), horizontal(0), ms);
+  const animation = settle(outgoing, horizontal(drag), horizontal(-shift), ms);
+  if (animation)
+    animation.finished.then(
+      () => outgoing.remove(),
+      () => outgoing.remove(),
+    );
+  else outgoing.remove();
+}
+
+function bindTouch(app, sheet, actions) {
+  let gesture = null,
+    closing = null;
+  function clean() {
+    if (!gesture) return;
+    const { element, preview } = gesture;
+    preview?.remove();
+    if (element?.style) element.style.removeProperty('transform');
+    gesture = null;
+  }
+  function start(e) {
+    clean();
+    if (e.touches.length !== 1 || closing) return;
+    const { clientX: x, clientY: y } = e.touches[0];
+    if (x < 22 || x > window.innerWidth - 22) return;
+    const handle = e.target.closest('.gallery-top');
+    const photos = e.target.closest('#gallery');
+    const item = e.target.closest('.gift-grid .show, .collection-results');
+    if (!handle && !photos && !item) return;
+    if (handle && e.target.closest('button')) return;
+    if (item && (!window.matchMedia('(max-width:700px)').matches || e.target.closest('.heart,.price')))
+      return;
+    gesture = {
+      x,
+      y,
+      handle,
+      photos,
+      item,
+      t: e.timeStamp,
+      axis: '',
+      delta: 0,
+      canDismiss:
+        window.matchMedia('(max-width:700px)').matches && (handle || (photos && sheet.scrollTop <= 0)),
+    };
+  }
+  function move(e) {
+    if (!gesture) return;
+    if (e.touches.length !== 1) {
+      clean();
+      return;
+    }
+    const g = gesture,
+      dx = e.touches[0].clientX - g.x,
+      dy = e.touches[0].clientY - g.y;
+    if (!g.axis) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 7) return;
+      if ((g.item || g.photos) && Math.abs(dx) > 1.36 * Math.abs(dy)) {
+        g.axis = 'x';
+        g.element = g.item || g.photos.firstElementChild;
+        g.width = g.element.clientWidth;
+      } else if (g.canDismiss && dy > Math.abs(dx) * 1.4) {
+        g.axis = 'y';
+        g.element = sheet;
+      } else {
+        clean();
+        return;
+      }
+    }
+    if (!g.item && e.cancelable) e.preventDefault();
+    if (g.axis === 'y') {
+      g.delta = Math.max(0, dy);
+      if (!quiet()) sheet.style.transform = vertical(g.delta);
+      return;
+    }
+    const direction = -Math.sign(dx);
+    const next = g.photos && actions.adjacent(direction);
+    g.delta = Math.max(-g.width, Math.min(g.width, dx));
+    if (quiet()) return;
+    if (g.photos && next && g.direction !== direction) {
+      g.preview?.remove();
+      g.photos.insertAdjacentHTML('beforeend', next);
+      g.preview = g.photos.lastElementChild;
+      g.preview.classList.add('outgoing');
+      g.preview.setAttribute('aria-hidden', 'true');
+      g.direction = direction;
+    }
+    if (!next && g.preview) {
+      g.preview.remove();
+      g.preview = null;
+      g.direction = 0;
+    }
+    if (g.preview) g.preview.style.transform = horizontal(g.delta + g.direction * g.width);
+    g.element.style.transform = horizontal(next ? g.delta : g.delta * 0.16);
+  }
+  function finish(e) {
+    if (!gesture) return;
+    const { axis, delta, element, item, preview, width, t } = gesture;
+    const cancelled = e.type === 'touchcancel' || e.touches.length;
+    if (axis && e.cancelable) e.preventDefault();
+    if (axis === 'y') {
+      clean();
+      if (
+        !cancelled &&
+        (delta >= Math.min(96, sheet.clientHeight * 0.2) || (delta > 50 && delta / (e.timeStamp - t) > 0.65))
+      ) {
+        closing = settle(sheet, vertical(delta), vertical(sheet.clientHeight + 16), 160);
+        if (!closing) {
+          actions.close();
+          return;
+        }
+        closing.onfinish = () => {
+          closing = null;
+          if (sheet.open) actions.close();
+        };
+      } else if (delta) settle(sheet, vertical(delta), vertical(0), 175);
+      return;
+    }
+    if (axis === 'x') {
+      const direction = -Math.sign(delta);
+      const commit = !cancelled && Math.abs(delta) >= Math.max(36, Math.min(64, width * 0.18));
+      const shift = preview ? delta : delta * 0.16;
+      clean();
+      if (commit && item && actions.switchSection(item, direction)) return;
+      if (commit && !item && actions.adjacent(direction)) {
+        actions.turn(direction, delta);
+        return;
+      }
+      if (element && delta) settle(element, horizontal(shift), horizontal(0), 145);
+    } else clean();
+  }
+  for (const el of [app, sheet]) {
+    el.addEventListener('touchstart', start, { passive: true });
+    el.addEventListener('touchmove', move, { passive: el === app });
+    el.addEventListener('touchend', finish, { passive: false });
+    el.addEventListener('touchcancel', finish, { passive: true });
+  }
+  sheet.addEventListener('close', () => {
+    closing?.cancel();
+    closing = null;
+    clean();
+  });
+  window.addEventListener('hashchange', clean);
+}
+
 
 
 let state = readState(),
@@ -1138,10 +1499,9 @@ function categoryNav() {
 function browseLinks() {
   return `<div class="shortcuts"><a href="#collection">${icon('collection')}Подборки${icon('chevron')}</a><a href="#offers">${icon('sale')}Ваши скидки${icon('chevron')}</a></div>`;
 }
-function returnNav(to, label) {
-  return `<div class="return-nav">${categoryNav()}<a class="back-link" href="#${to}" ${label === 'Ящиками' ? 'data-category="Ящиками"' : ''}>${icon('chevron')}${label}</a></div>`;
+function returnNav(to, label, title) {
+  return `<div class="return-nav">${backTitle(title, '#' + to, label)}${categoryNav()}</div>`;
 }
-
 let searchOpen = false,
   adult = false,
   opener = null;
@@ -1162,7 +1522,7 @@ function navLinks() {
     .join('');
 }
 function header() {
-  return `<header class="header"><a href="#menu" class="brand" aria-label="Склад десертов, каталог"></a>
+  return `<header class="header ${route() === 'menu' ? 'storefront' : 'interior'}"><a href="#menu" class="brand" aria-label="Склад десертов, каталог"></a>
  <nav aria-label="Основная навигация">${navLinks()}</nav>
  <div class="tools">${route() === 'menu' ? `<button class="icon-button" data-action="search" aria-expanded="${searchOpen}" aria-label="Поиск">${icon(searchOpen ? 'close' : 'search')}</button>` : ''}<a href="#favorites" aria-label="Избранное" class="icon-button">${icon('heart')}</a></div></header>`;
 }
@@ -1170,7 +1530,40 @@ function bottomNav() {
   return `<nav class="bottom-nav" aria-label="Мобильная навигация">${navLinks()}</nav>`;
 }
 function footer() {
-  return `<footer><p>Демоверсия · Заказы не отправляются</p><a href="#delivery">Получение</a><a href="#help">Помощь</a><a href="#about">О нас</a></footer>`;
+  return `<footer><p>Демоверсия · Заказы не отправляются</p></footer>`;
+}
+// Keep each section's origin on its own history entry. A pasted URL still uses
+// the section's default back link. Switching tabs never adds another Back step.
+const parents = {
+  menu: 'Каталог',
+  'menu/cases': 'Ящиками',
+  collection: 'Подборки',
+  gifts: 'Подарки',
+  cart: 'Корзина',
+  profile: 'Профиль',
+  help: 'Помощь',
+};
+let pendingEntry = null;
+function openChild(path) {
+  const from = location.hash.slice(1) || 'menu';
+  if (
+    window.history?.replaceState &&
+    from !== path &&
+    (Object.hasOwn(parents, from) || from.startsWith('collection/'))
+  ) {
+    window.history.replaceState({ ...window.history.state, scrollY: window.scrollY }, '');
+    pendingEntry = { hash: '#' + path, from };
+  }
+  location.hash = path;
+}
+function backTitle(title, href, label) {
+  const from = window.history?.state?.from;
+  if (from) {
+    href = '#' + escape(from);
+    label = parents[from] || parents[from.split('/')[0]] || label;
+  }
+
+  return `<div class="screen-title"><a class="back-link" aria-label="Вернуться · ${label}" href="${href}">${icon('chevron')}<span class="sr">${label}</span></a><h1>${title}</h1></div>`;
 }
 function controls(p) {
   if (!available(state, [p.id])) return '<span class="unavailable">Нет в наличии</span>';
@@ -1183,13 +1576,13 @@ function card(p) {
   const rating = state.reviews.find((r) => r.id === p.id)?.rating;
   const fav = state.favorites.includes(p.id),
     pack = p.id === 'six';
-  return `<article class="product-card ${pack ? 'case' : ''}">
+  return `<article class="product-card ${pack ? 'case' : ''}" data-sku="${p.id}">
  <div class="picture"><button data-product="${p.id}" class="show" aria-label="Открыть ${p.name}">${photo(p)}</button>
  <button data-favorite="${p.id}" class="heart" aria-label="В избранное · ${p.name}" aria-pressed="${fav}">${icon('heart')}</button></div>
  <div class="copy"><h2><button data-product="${p.id}">${p.name}</button></h2>
- <p class="portion"><span>${p.note}</span>${!pack ? `<span class="compact">${p.weight} г · ${money(p.price)}</span>` : ''}${rating ? `<b class="rating" aria-label="Ваша оценка ${rating} из 5">${icon('star')} ${rating}</b>` : ''}${p.id === 'cherry' ? ' · Острое' : ''}</p>
+ <p class="portion"><span>${pack || p.id === 'duo' ? p.note : p.weight + ' г'}</span>${!pack ? `<span class="compact">${p.weight} г · ${money(p.price)}</span>` : ''}${rating ? `<b class="rating" aria-label="Ваша оценка ${rating} из 5">${icon('star')} ${rating}</b>` : ''}${p.id === 'cherry' ? ' · Острое' : ''}</p>
  ${pack ? `<p class="offer">Три вкуса по две банки · ${money(crate.price / 6)} за порцию</p><p class="savings"><s>${money(retail)}</s> в конструкторе · выгода ${money(retail - crate.price)}</p>` : ''}
- <div class="price"><strong>${money(p.price)}</strong>${controls(p)}</div></div></article>`;
+ <div class="price"><strong>${money(p.price)}</strong><div class="unit-controls">${controls(p)}</div></div></div></article>`;
 }
 function filtered() {
   const list =
@@ -1213,7 +1606,7 @@ function catalogGrid() {
   return (
     list.map((p, i) => card(p) + (i === 3 && !query && category === 'Все' ? browseLinks() : '')).join('') +
     (category === 'Ящиками'
-      ? `<button class="build" data-preset="custom">${icon('box')}<span>${boxItems.length && !giftName && !editingBoxId ? 'Продолжить сборку · ' + boxItems.length + ' из ' + boxSize : 'Собрать свою коробку'}<small>4, 6 или 12 банок по цене отдельных порций</small></span>${icon('chevron')}</button>`
+      ? `<button class="build" data-preset="custom">${icon('box')}<span>${boxItems.length && !giftName && !editingBoxId ? 'Продолжить сборку · ' + boxItems.length + ' из ' + boxSize : 'Собрать свою коробку'}<small>4, 6 или 12 банок</small></span>${icon('chevron')}</button>`
       : '')
   );
 }
@@ -1226,49 +1619,41 @@ function menu() {
  <div id="product-grid" class="product-grid">${catalogGrid()}</div></section>`;
 }
 const collections = {
-  picks: {
-    name: 'Рекомендуем',
-    description: 'Начни с классики. Две порции с ягодами и одна с шоколадом.',
-    ids: ['strawberry', 'pistachio', 'chocolate'],
-  },
-  holiday: {
-    name: 'К Новому году',
-    description: 'На общий стол — ящик на шесть. По одной — малина и солёная карамель.',
-    ids: ['six', 'pistachio', 'crunch'],
-  },
-  birthday: {
-    name: 'На день рождения',
-    description: 'Можно подарить коробку или выбрать пару вкусов по отдельности.',
-    ids: ['duo', 'mango', 'strawberry', 'chocolate'],
-  },
+  picks: { name: 'Советуем', ids: ['strawberry', 'pistachio', 'chocolate', 'mango'] },
+  holiday: { name: 'Новый год', ids: ['six', 'pistachio', 'crunch'] },
+  birthday: { name: 'День рождения', ids: ['duo', 'mango', 'strawberry', 'chocolate'] },
 };
+function currentCollection() {
+  const key = location.hash.split('/')[1];
+  return Object.hasOwn(collections, key) ? key : 'picks';
+}
 function collection() {
-  const k = location.hash.split('/')[1],
-    current = Object.hasOwn(collections, k) ? k : 'picks',
-    data = collections[current];
-  return `<section class="page collection-page"><a class="back-link" href="#menu">Каталог</a>
- <h1>Подборки</h1><div class="collections">${Object.entries(collections)
+  const current = currentCollection();
+  return `<section class="page collection-page">
+ ${backTitle('Подборки', '#menu', 'Каталог')}
+ <div class="collections" role="group" aria-label="Повод">${Object.entries(collections)
    .map(
      ([key, c]) =>
        `<a href="#collection/${key}" ${current === key ? 'aria-current="page"' : ''}>${c.name}</a>`,
    )
    .join('')}</div>
- <p>${data.description}</p>${current === 'birthday' ? `<a class="build" href="#gifts">${icon('gift')}<span>Подарочные наборы<small>Готовые и со своими вкусами</small></span>${icon('chevron')}</a>` : ''}
- <div class="product-grid">${data.ids.map((id) => card(byId(id))).join('')}</div></section>`;
+ <div class="collection-results">
+ ${current === 'birthday' ? `<a class="build" href="#gifts">${icon('gift')}<span>Подарочные наборы</span>${icon('chevron')}</a>` : ''}
+ <div class="product-grid">${collections[current].ids.map((id) => card(byId(id))).join('')}</div></div></section>`;
 }
 function discounts() {
   const deals = offers(state);
-  return `<section class="page deals"><a href="#menu" class="back-link">Каталог</a><h1>Ваши скидки</h1>
- <p>Демокоды действуют только в этом браузере. На заказ можно выбрать один код или списать бонусы. Доставка в скидку не входит.</p>
+  return `<section class="page deals">${backTitle('Ваши скидки', state.cart.length ? '#cart' : '#menu', state.cart.length ? 'Корзина' : 'Каталог')}
+ <p>На заказ действует один код или списание баллов. Скидка только на десерты.</p>
  ${deals.map((v) => `<article><h2>−${money(v.amount)} ${v.code === 'START' ? 'на первый заказ' : 'на десерты'}</h2><p>${v.code} · от ${money(v.min)} · один раз</p><button class="${state.promo === v.code ? 'secondary' : 'primary'}" data-usecode="${v.code}">${state.promo === v.code ? 'Убрать код' : 'Выбрать код'}</button></article>`).join('') || '<p>Сейчас доступных кодов нет.</p>'}
  <a href="#rewards" class="build">${icon('gift')}<span>${state.balance} демобонусов<small>Как работают баллы</small></span>${icon('chevron')}</a>
  <a class="text-link" href="${state.cart.length ? '#cart' : '#menu'}">${state.cart.length ? 'В корзину' : 'Выбрать десерты'}</a></section>`;
 }
 function discountField(t) {
   const selected = offers(state).find((v) => v.code === state.promo);
-  return `<form id="discount-form"><label for="coupon">Промокод</label><div><input id="coupon" name="code" autocomplete="off" placeholder="Ввести код" maxlength="16" aria-describedby="promo-info" value="${selected?.code || ''}" ${selected ? 'readonly' : ''}><button class="secondary">${selected ? 'Убрать' : 'Применить'}</button></div>
+  return `<details class="promo-disclosure" ${selected ? 'open' : ''}><summary>Промокод ${icon('plus')}</summary><form id="discount-form"><label class="sr" for="coupon">Промокод</label><div><input id="coupon" name="code" autocomplete="off" placeholder="Ввести код" maxlength="16" aria-describedby="promo-info" value="${selected?.code || ''}" ${selected ? 'readonly' : ''}><button class="secondary">${selected ? 'Убрать' : 'Применить'}</button></div>
  <small id="promo-info" role="status">${selected ? (t.promoDiscount ? 'Скидка ' + money(t.promoDiscount) + ' учтена' : 'Добавь товаров ещё на ' + money(selected.min - t.subtotal)) : 'Один код или списание бонусов'}</small>
- <a class="text-link" href="#offers">Ваши скидки</a></form>`;
+ <a class="text-link" href="#offers">Ваши скидки</a></form></details>`;
 }
 function reviewBlock(p) {
   const review = state.reviews.find((r) => r.id === p.id);
@@ -1288,8 +1673,7 @@ function giftTitle(gift) {
   return Object.hasOwn(presets, gift) ? 'Набор «' + presets[gift].name + '»' : 'Своя коробка';
 }
 function gifts() {
-  return `<section class="page gift-page">${returnNav('menu', 'Каталог')}
- <div class="page-heading"><h1>Подарочные наборы</h1><p>Замени любой вкус или собери свою коробку.</p></div>
+  return `<section class="page gift-page">${returnNav('menu', 'Каталог', 'Подарочные наборы')}
  <div class="gift-jump" role="group" aria-label="Получатель">
  ${Object.entries(presets)
    .map(
@@ -1297,18 +1681,17 @@ function gifts() {
        `<button data-jump="${key}" aria-pressed="${key === recipient}" class="${key === recipient ? 'current' : ''}">${set.name}<small>${money(linePrice(set))}</small></button>`,
    )
    .join('')}
- <button data-preset="custom">Собрать свой</button></div>
+ <button class="build" data-preset="custom">Собрать свой</button></div>
  <div class="gift-grid">${Object.entries(presets)
    .map(
      ([id, set]) => `<article class="${id === recipient ? 'chosen' : 'alternate'}">
  <button class="show" data-preset="${id}" aria-label="Изменить набор ${set.name}">${frame(set.image, set.name)}</button>
- <div><h2>${set.name}</h2><p>4 × 180 г · 720 г</p>
+ <div><h2>${set.name}</h2><p>4 банки по 180 г</p>
  <ul>${[...new Set(set.items)].map((k) => `<li>${byId(k).name}<b>× ${set.items.filter((v) => v === k).length}</b></li>`).join('')}</ul>
- <div class="gift-actions dock"><button class="secondary" data-preset="${id}">Сменить вкусы</button>
+ <div class="gift-actions dock"><button class="secondary" data-preset="${id}" aria-label="Изменить вкусы">Изменить</button>
  <button class="primary" data-ready="${id}" ${available(state, set.items) ? '' : 'disabled'}>${available(state, set.items) ? 'В корзину · ' + money(linePrice(set)) : 'Нет в наличии'}</button></div></div></article>`,
    )
    .join('')}</div>
- <button class="build" data-preset="custom">${icon('box')}<span>Собрать свою коробку<small>4, 6 или 12 банок · любые сочетания</small></span>${icon('chevron')}</button>
  ${boxItems.length && giftName ? `<a href="#box" class="text-link">Продолжить сборку · ${boxItems.length} из ${boxSize}</a>` : ''}</section>`;
 }
 function box() {
@@ -1316,25 +1699,29 @@ function box() {
   const complete = canAddBox(boxItems, boxSize);
   const inStock = available(state, boxItems);
   const choosing = changing !== null && changing < boxItems.length;
-  return `<section class="page box-page">${editing ? returnNav('cart', 'Корзина') : giftName || location.hash === '#box/gift' ? returnNav('gifts', 'Подарки') : returnNav('menu/cases', 'Ящиками')}
- <div class="page-heading"><h1>${location.hash === '#box/gift' && !giftName ? 'Свой подарок' : giftTitle(giftName)}</h1><p>${editing ? 'В корзине: ' + editing.quantity + ' шт. Состав изменится у всех экземпляров.' : 'Любые вкусы по 180 г. Цена — сумма порций.'}</p></div>
+  const isGift = giftName || location.hash === '#box/gift';
+  const title = isGift && !giftName ? 'Свой подарок' : giftTitle(giftName);
+  return `<section class="page box-page">${editing ? returnNav('cart', 'Корзина', title) : isGift ? returnNav('gifts', 'Подарки', title) : returnNav('menu/cases', 'Ящиками', title)}
+ ${editing && editing.quantity > 1 ? `<p class="edit-warning">В корзине: ${editing.quantity} шт. Изменится состав всех коробок этой позиции.</p>` : ''}
  <div class="box-layout"><div>
  <div class="size-picker" role="group" aria-label="Размер коробки">${[4, 6, 12].map((n) => `<button data-size="${n}" aria-pressed="${boxSize === n}">${n} шт.</button>`).join('')}</div>
- <div class="section-heading"><h2>В коробке</h2><span>${boxItems.length} из ${boxSize}</span></div>
+ <h2 class="sr">В коробке</h2>
  <div class="box-slots">${Array.from({ length: boxSize }, (_, i) => (boxItems[i] ? `<div><button data-slot="${i}" aria-pressed="${changing === i}" aria-label="Заменить ${byId(boxItems[i]).name}, место ${i + 1}">${photo(byId(boxItems[i]))}</button></div>` : `<div class="empty-slot">${i + 1}</div>`)).join('')}</div>
- <p aria-live="polite">${choosing ? 'Выбери новый вкус вместо «' + byId(boxItems[changing]).name + '».' : !inStock ? 'Замени недоступные вкусы — ' + [...new Set(boxItems.filter((id) => !available(state, [id])).map((id) => byId(id).name))].join(', ') : boxItems.length ? 'Нажми на банку, чтобы заменить или убрать.' : 'Выбери вкусы ниже. Можно повторять.'}</p>
+ <p class="box-tip" aria-live="polite">${choosing ? 'Выбери новый вкус вместо «' + byId(boxItems[changing]).name + '».' : !inStock ? 'Замени недоступные вкусы — ' + [...new Set(boxItems.filter((id) => !available(state, [id])).map((id) => byId(id).name))].join(', ') : boxItems.length ? 'Нажми на банку для замены или удаления.' : 'Можно выбрать один вкус несколько раз.'}</p>
  ${choosing ? `<button class="text-link danger" data-boxremove="${changing}">Убрать эту банку</button>` : ''}
  <div class="box-buy dock"><span class="box-total" role="status"><strong>${money(linePrice({ items: boxItems }) * (editing?.quantity || 1))}</strong><small>${boxItems.length} из ${boxSize}${editing?.quantity > 1 ? ' · за ' + editing.quantity + ' шт.' : ''}</small></span>
  ${choosing ? btn('Отменить замену', 'stop-changing', 'secondary') : `<button class="primary" data-action="add-box" ${complete && inStock ? '' : 'disabled'}>${complete ? (inStock ? (editing ? 'Сохранить' : 'В корзину') : 'Замени вкус') : 'Выбери ещё ' + (boxSize - boxItems.length)}</button>`}</div>
- ${editing ? btn('Отменить изменения', 'cancel-box-edit', 'text-link full') : ''}</div>
- <div class="box-flavors"><h2>${choosing ? 'Замена · место ' + (changing + 1) : 'Вкусы'}</h2>${options
+ </div>
+ <div class="box-flavors"><h2>${choosing ? 'Замена · место ' + (changing + 1) : 'Вкусы · 180 г'}</h2>${options
    .map(
      (
        p,
      ) => `<article><button class="mini-shot" data-product="${p.id}" aria-label="Что внутри · ${p.name}">${photo(p)}</button><div><h3>${p.name}</h3><p>${money(p.price)}${boxItems.includes(p.id) ? ' · в коробке ' + boxItems.filter((id) => id === p.id).length : ''}</p></div>
  <button class="${choosing ? 'secondary' : 'add-button'}" data-boxadd="${p.id}" aria-label="В коробку: ${p.name}" ${(complete && !choosing) || !available(state, [p.id]) ? 'disabled' : ''}>${!available(state, [p.id]) ? 'Нет' : choosing ? 'Выбрать' : icon('plus')}</button></article>`,
    )
-   .join('')}</div></div></section>`;
+   .join(
+     '',
+   )}${editing ? btn('Отменить изменения', 'cancel-box-edit', 'text-link full') : ''}</div></div></section>`;
 }
 function pickFlavor(id) {
   if (!available(state, [id]) || !options.some((p) => p.id === id)) return;
@@ -1363,11 +1750,11 @@ function startGift(key) {
   if (state.savedDraft && key === (state.savedDraft.gift || 'custom')) {
     if (!window.confirm('Вернуться к своей сборке без сохранения последних изменений в корзине?')) return;
     resetBoxDraft();
-    location.hash = path;
+    openChild(path);
     return;
   }
   if (!editingBoxId && giftName === (set ? key : '') && boxItems.length) {
-    location.hash = path;
+    openChild(path);
     return;
   }
   if (
@@ -1388,7 +1775,7 @@ function startGift(key) {
   boxItems = set ? [...set.items] : [];
   boxSize = 4;
   saveBoxDraft();
-  location.hash = path;
+  openChild(path);
 }
 function addGift(key) {
   if (!Object.hasOwn(presets, key) || !available(state, presets[key].items)) return;
@@ -1476,7 +1863,7 @@ function cart() {
   if (!state.cart.length)
     return `<section class="section page"><h1>Корзина</h1>${restoreRow()}${empty('Корзина пока пуста', 'Начни с любимого вкуса или собери коробку для своих.')}</section>`;
   const t = quote(state, useBonus);
-  return `<section class="section page cart-page"><div class="page-heading"><h1>Корзина</h1><p>Демозаказ · без списания денег</p></div>${restoreRow()}<div class="checkout-layout"><div><div class="cart-items">${state.cart.map((l) => `<article class="cart-item">${lineThumb(l)}<div class="cart-description"><h3>${lineTitle(l)}</h3><p>${l.items.length > 1 ? contentsText(l.items) : byId(l.items[0]).note}</p><strong>${money(linePrice(l) * l.quantity)}</strong>${available(state, l.items) ? '' : '<p class="danger">Нет в наличии. Замени или убери из корзины.</p>'}${l.items.length > 1 ? `<button class="text-link edit-box" data-editbox="${escape(l.id)}">Изменить вкусы</button>` : ''}</div><div class="quantity"><button data-qty="${l.id}" data-delta="-1" aria-label="Уменьшить количество ${lineTitle(l)}">${icon('minus')}</button><span>${l.quantity}</span><button data-qty="${l.id}" data-delta="1" aria-label="Увеличить количество ${lineTitle(l)}" ${l.quantity >= 99 ? 'disabled' : ''}>${icon('plus')}</button></div><button class="icon-button" data-remove="${l.id}" aria-label="Удалить ${lineTitle(l)}">${icon('close')}</button></article>`).join('')}</div><a href="#menu" class="secondary">Добавить ещё десерты</a><div class="fulfillment"><h2>Как заберёшь?</h2>${modePicker()}<p>${state.mode === 'pickup' ? 'Забрать самостоятельно из нашей точки. Адрес появится перед открытием.' : 'В демоверсии доставка стоит 150 ₽. Зону и время уточним перед открытием.'}</p></div></div><aside class="order-summary"><h2>Твой заказ</h2>${summary(t)}${discountField(t)}<label class="bonus-toggle"><input id="use-bonus" type="checkbox" ${useBonus ? 'checked' : ''} ${state.balance ? '' : 'disabled'}><span>Списать бонусы<small>Демобаланс: ${state.balance}. До 20% товаров.</small></span></label><div class="dock">${canOrder(state) ? `<a href="#checkout" class="primary full">Оформить · ${money(t.total)}</a>` : '<button class="primary full" disabled>Есть недоступные позиции</button>'}</div></aside></div></section>`;
+  return `<section class="section page cart-page"><div class="page-heading"><h1>Корзина</h1><a href="#menu">В каталог ${icon('chevron')}</a></div>${restoreRow()}<div class="checkout-layout"><div><div class="cart-items">${state.cart.map((l) => `<article class="cart-item" data-line="${l.id}">${lineThumb(l)}<div class="cart-description"><h3>${lineTitle(l)}</h3><p>${l.items.length > 1 ? contentsText(l.items).replaceAll(' × 1,', ',').replace(/ × 1$/, '') : byId(l.items[0]).note}</p><strong>${money(linePrice(l) * l.quantity)}</strong>${available(state, l.items) ? '' : '<p class="danger">Нет в наличии. Замени или убери из корзины.</p>'}${l.items.length > 1 ? `<button class="text-link edit-box" data-editbox="${escape(l.id)}">Изменить вкусы</button>` : ''}</div><div class="quantity"><button data-qty="${l.id}" data-delta="-1" aria-label="Уменьшить количество ${lineTitle(l)}">${icon('minus')}</button><span>${l.quantity}</span><button data-qty="${l.id}" data-delta="1" aria-label="Увеличить количество ${lineTitle(l)}" ${l.quantity >= 99 ? 'disabled' : ''}>${icon('plus')}</button></div><button class="icon-button" data-remove="${l.id}" aria-label="Удалить ${lineTitle(l)}">${icon('close')}</button></article>`).join('')}</div><div class="fulfillment"><h2>Получение</h2>${modePicker()}</div></div><aside class="order-summary"><h2>Твой заказ</h2><div class="breakdown">${summary(t)}</div>${discountField(t)}<label class="bonus-toggle" ${state.balance ? '' : 'hidden'}><input id="use-bonus" type="checkbox" ${useBonus ? 'checked' : ''} ${state.balance ? '' : 'disabled'}><span>Списать баллы<small>Доступно ${state.balance} · до 20% суммы</small></span></label><div class="dock">${canOrder(state) ? `<a href="#checkout" class="primary full">Оформить · ${money(t.total)}</a>` : '<button class="primary full" disabled>Есть недоступные позиции</button>'}</div></aside></div></section>`;
 }
 function summary(t, mode = state.mode) {
   const fromCrate = (t.cart || state.cart).reduce(
@@ -1485,7 +1872,7 @@ function summary(t, mode = state.mode) {
       0,
     ),
     saved = fromCrate + (t.promoDiscount || 0) + t.discount;
-  return `<dl class="totals"><div><dt>Десерты</dt><dd>${money(t.subtotal)}</dd></div><div><dt>${mode === 'pickup' ? 'Самовывоз' : 'Доставка'}</dt><dd>${t.delivery ? money(t.delivery) : 'Бесплатно'}</dd></div>${t.promoDiscount ? `<div><dt>Код ${t.promoCode}</dt><dd>−${money(t.promoDiscount)}</dd></div>` : ''}${t.discount ? `<div><dt>Демобонусы</dt><dd>−${money(t.discount)}</dd></div>` : ''}<div class="total"><dt>Итого</dt><dd>${money(t.total)}</dd></div></dl>${saved ? `<p class="savings">Ваша выгода · ${money(saved)}</p><small>${[fromCrate ? 'Ящик вместо сборки вручную · ' + money(fromCrate) : '', t.promoDiscount ? 'Промокод · ' + money(t.promoDiscount) : '', t.discount ? 'Баллы · ' + money(t.discount) : ''].filter(Boolean).join(' / ')}</small>` : ''}<p class="earn-line">${icon('gift')} +${t.earned} демобонусов за этот заказ</p>`;
+  return `<dl class="totals"><div><dt>Десерты</dt><dd>${money(t.subtotal)}</dd></div><div><dt>${mode === 'pickup' ? 'Самовывоз' : 'Доставка'}</dt><dd>${t.delivery ? money(t.delivery) : 'Бесплатно'}</dd></div>${t.promoDiscount ? `<div><dt>Код ${t.promoCode}</dt><dd>−${money(t.promoDiscount)}</dd></div>` : ''}${t.discount ? `<div><dt>Демобонусы</dt><dd>−${money(t.discount)}</dd></div>` : ''}<div class="total"><dt>Итого</dt><dd>${money(t.total)}</dd></div></dl>${saved ? `<p class="savings">Ваша выгода · ${money(saved)}</p><small>${[fromCrate ? 'Ящик вместо сборки вручную · ' + money(fromCrate) : '', t.promoDiscount ? 'Промокод · ' + money(t.promoDiscount) : '', t.discount ? 'Баллы · ' + money(t.discount) : ''].filter(Boolean).join(' / ')}</small>` : ''}<p class="earn-line">${icon('gift')} +${t.earned} баллов за заказ</p>`;
 }
 function modePicker() {
   return `<div class="segmented">${[
@@ -1508,7 +1895,7 @@ function checkout() {
     );
   if (!state.cart.length) return empty('Сначала выберем десерты', 'Добавь хотя бы один вкус в корзину.');
   const t = quote(state, useBonus);
-  return `<section class="section page"><a href="#cart" class="back-link">Вернуться в корзину</a><div class="page-heading"><h1>Оформление</h1><p>Это демо. Заказ останется в браузере, деньги не спишутся.</p></div><div class="checkout-layout"><form id="checkout-form" novalidate><div class="form-section"><h2>Получение</h2>${modePicker()}${state.mode === 'delivery' ? `<label>Адрес доставки<input name="address" autocomplete="off" maxlength="180" placeholder="Улица, дом, квартира" value="${escape(checkoutDraft.address)}" required aria-describedby="address-error"><span class="field-error" id="address-error"></span></label>` : '<p class="info-note">Адрес точки и часы самовывоза появятся перед запуском.</p>'}</div><div class="form-section"><h2>Кому приготовим?</h2><p>Используй тестовые данные. В историю они не попадут.</p><button type="button" class="text-link" data-action="fill-demo">Заполнить примером</button><label>Имя<input name="name" autocomplete="off" maxlength="60" placeholder="Как к тебе обращаться" value="${escape(checkoutDraft.name)}" required aria-describedby="name-error"><span class="field-error" id="name-error"></span></label><label>Телефон<input name="phone" type="tel" inputmode="tel" maxlength="30" value="${escape(checkoutDraft.phone)}" autocomplete="off" placeholder="+7 (999) 123-45-67" required aria-describedby="phone-error"><span class="field-error" id="phone-error"></span></label><label>Комментарий<textarea name="comment" maxlength="300" placeholder="Например, это подарок">${escape(checkoutDraft.comment)}</textarea></label></div></form><aside class="order-summary"><h2>Твой заказ</h2>${state.cart.map((l) => `<div class="mini-line"><span>${lineTitle(l)} × ${l.quantity}</span><b>${money(linePrice(l) * l.quantity)}</b></div>`).join('')}${summary(t)}<button class="primary full" type="submit" form="checkout-form">Создать демозаказ · ${money(t.total)}</button></aside></div></section>`;
+  return `<section class="section page checkout-page">${backTitle('Оформление', '#cart', 'Корзина')}<p class="checkout-note">Демозаказ без оплаты. Используй тестовые данные.</p><div class="checkout-layout"><form id="checkout-form" novalidate><div class="form-section"><h2>Получение</h2>${modePicker()}${state.mode === 'delivery' ? `<label>Адрес доставки<input name="address" autocomplete="off" maxlength="180" placeholder="Улица, дом, квартира" value="${escape(checkoutDraft.address)}" required aria-describedby="address-error"><span class="field-error" id="address-error"></span></label>` : '<small class="pickup-note">Адрес точки появится перед запуском.</small>'}</div><div class="form-section"><div class="form-heading"><h2>Контакты</h2><button type="button" class="text-link" data-action="fill-demo">Заполнить примером</button></div><label>Имя<input name="name" autocomplete="off" maxlength="60" placeholder="Как к тебе обращаться" value="${escape(checkoutDraft.name)}" required aria-describedby="name-error"><span class="field-error" id="name-error"></span></label><label>Телефон<input name="phone" type="tel" inputmode="tel" maxlength="30" value="${escape(checkoutDraft.phone)}" autocomplete="off" placeholder="+7 (999) 123-45-67" required aria-describedby="phone-error"><span class="field-error" id="phone-error"></span></label><details class="comment" ${checkoutDraft.comment ? 'open' : ''}><summary>Комментарий ${icon('plus')}</summary><textarea aria-label="Комментарий" name="comment" maxlength="300" placeholder="Например, это подарок">${escape(checkoutDraft.comment)}</textarea></details></div></form><aside class="order-summary"><h2>Твой заказ</h2>${state.cart.map((l) => `<div class="mini-line"><span>${lineTitle(l)} × ${l.quantity}</span><b>${money(linePrice(l) * l.quantity)}</b></div>`).join('')}${summary(t)}<button class="primary full" type="submit" form="checkout-form">Создать демозаказ · ${money(t.total)}</button></aside></div></section>`;
 }
 function success() {
   const o = state.orders[0];
@@ -1519,7 +1906,7 @@ function rewards() {
   return `<section class="section page"><div class="club-hero"><div><h1>Бонусы</h1><p>Демобаллы за покупки</p><a class="primary" href="#menu">Выбрать десерты</a></div><div class="loyalty-card"><span>Бонусы ${icon('gift')}</span><strong>${state.balance}<small>демобонусов</small></strong><div><span>${escape(state.name || 'Твоя карта')}</span><b>склад десертов</b></div></div></div><div class="section-heading"><h2>Как работают баллы</h2></div><div class="reward-rules"><article><strong>5%</strong><h3>Возвращаются бонусами</h3><p>В демонстрации — от стоимости десертов после списания бонусов.</p></article><article><strong>1 = 1 ₽</strong><h3>Понятно с первого раза</h3><p>Проверяй начисление на демозаказах и списание в корзине.</p></article><article><strong>до 20%</strong><h3>Оплати бонусами</h3><p>От стоимости десертов. Доставка оплачивается отдельно.</p></article></div><div class="info-note"><strong>Предварительные условия клуба</strong><p>Баланс хранится только на этом устройстве и не имеет денежной стоимости. Окончательные правила программы утвердим перед запуском.</p></div></section>`;
 }
 function orders() {
-  return `<section class="section page"><div class="page-heading"><h1>Заказы</h1><p>История демонстрационных заказов на этом устройстве.</p></div>${
+  return `<section class="section page"><div class="page-heading"><h1>Заказы</h1></div>${
     state.orders.length
       ? `<div class="orders">${state.orders
           .map(
@@ -1538,7 +1925,7 @@ function orders() {
   }</section>`;
 }
 function favorites() {
-  return `<section class="section page"><div class="page-heading"><h1>Любимые вкусы</h1><p>То, к чему хочется возвращаться.</p></div>${!adult && state.favorites.some((id) => byId(id)?.category === '18+') ? `<div class="info-note"><h2>Избранное 18+</h2><p>Покажем эту подборку после подтверждения возраста.</p>${btn('Мне есть 18 лет', 'enter')}</div>` : ''}${
+  return `<section class="section page"><div class="page-heading">${backTitle('Избранное', '#menu', 'Каталог')}</div>${!adult && state.favorites.some((id) => byId(id)?.category === '18+') ? `<div class="info-note"><h2>Избранное 18+</h2><p>Покажем эту подборку после подтверждения возраста.</p>${btn('Мне есть 18 лет', 'enter')}</div>` : ''}${
     state.favorites.some((id) => adult || byId(id)?.category !== '18+')
       ? `<div class="product-grid">${state.favorites
           .map(byId)
@@ -1551,38 +1938,24 @@ function favorites() {
   }</section>`;
 }
 function profile() {
-  return `<section class="section page profile-page"><div class="page-heading"><h1>${state.name ? `Привет, ${escape(state.name)}.` : 'Профиль'}</h1><p>Любимые вкусы и маленькие радости — рядом.</p></div><div class="profile-layout"><div><a class="profile-bonus" href="#rewards"><span>${icon('gift')} Бонусы</span><strong>${state.balance}<small>демобонусов</small></strong>${icon('chevron')}</a><div class="profile-links">${[
-    ['offers', 'sale', 'Ваши скидки', 'Промокоды и бонусы'],
-    ['orders', 'receipt', 'История заказов', 'Все твои демозаказы'],
-    ['favorites', 'heart', 'Избранное', 'Вкусы, которые запомнились'],
-    ['gifts', 'gift', 'Подарочные наборы', 'Для тех, кто рядом'],
-    ['delivery', 'truck', 'Доставка и самовывоз', 'Как получить заказ'],
-    ['about', 'pin', 'Наша точка', 'О проекте'],
-    ['help', 'cookie', 'Помощь', 'Ответы на вопросы'],
-    ['admin', 'box', 'Демо админки', 'Заказы и товары этого браузера'],
-  ]
-    .map(
-      ([r, i, t, d]) =>
-        `<a href="#${r}">${icon(i)}<span><b>${t}</b><small>${d}</small></span>${icon('chevron')}</a>`,
-    )
-    .join(
-      '',
-    )}</div></div><div class="profile-settings"><h2>Давай знакомиться</h2><form id="profile-form"><label>Твоё имя<input name="name" maxlength="60" placeholder="Например, Коля" value="${escape(state.name)}"></label><button class="secondary" type="submit">Сохранить имя</button></form><p class="demo-note">Локальный профиль без регистрации. SMS-вход появится перед запуском.</p>${typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function' ? `<label class="bonus-toggle"><input type="checkbox" id="haptics" ${state.haptics !== false ? 'checked' : ''}>Виброотклик</label>` : ''}<h3>Примерим цвет?</h3><p>Светлые оттенки интерфейса.</p><div class="theme-picker">${[
-    ['white', 'Белый'],
-    ['cream', 'Молочный'],
-    ['cocoa', 'Какао'],
-  ]
-    .map(
-      ([v, n]) =>
-        `<button class="${v}" data-theme="${v}" aria-pressed="${state.theme === v}"><span></span>${n}</button>`,
-    )
-    .join(
-      '',
-    )}</div><button class="text-link danger" data-action="reset-data">Сбросить данные демоверсии</button><div id="reset-confirm" hidden><p>Удалить корзину, избранное, имя и историю с этого устройства?</p>${btn('Удалить данные', 'confirm-reset', 'secondary')}${btn('Отмена', 'cancel-reset', 'text-link')}</div></div></div></section>`;
+  const links = [
+    ['offers', 'sale', 'Ваши скидки'],
+    ['favorites', 'heart', 'Избранное'],
+    ['delivery', 'truck', 'Доставка и самовывоз'],
+    ['help', 'cookie', 'Помощь'],
+  ];
+  return `<section class="page profile-page"><h1>Профиль</h1>
+ <a class="profile-bonus" href="#rewards"><span>${icon('gift')} Бонусы</span><strong>${state.balance}</strong>${icon('chevron')}</a>
+ <div class="profile-links">${links.map(([key, i, label]) => `<a href="#${key}">${icon(i)}<span>${label}</span>${icon('chevron')}</a>`).join('')}</div>
+ <details class="preferences"><summary>${icon('settings')}<span>Настройки</span>${icon('chevron')}</summary>
+ <form id="profile-form"><label>Имя для заказа<input name="name" maxlength="60" placeholder="Имя" value="${escape(state.name)}"></label><button class="secondary" type="submit">Сохранить</button></form>
+ ${typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function' ? `<label class="bonus-toggle"><input type="checkbox" id="haptics" ${state.haptics !== false ? 'checked' : ''}>Виброотклик</label>` : ''}
+ <button class="text-link danger" data-action="reset-data">Сбросить данные демоверсии</button>
+ <div id="reset-confirm" hidden><p>Удалить данные, включая корзину, имя, отзывы и историю?</p>${btn('Удалить', 'confirm-reset', 'secondary')}${btn('Отмена', 'cancel-reset', 'text-link')}</div></details>
+ <div class="service-links"><a href="#about">О нас</a><a href="#admin">Демо админки</a></div></section>`;
 }
-
 function delivery() {
-  return `<section class="section page delivery-page"><div class="page-heading"><h1>Как тебе удобнее?</h1><p>Забрать по пути или встретить курьера у двери.</p></div>
+  return `<section class="section page delivery-page">${backTitle('Как тебе удобнее?', '#profile', 'Профиль')}
  <div class="delivery-layout"><div><div class="delivery-options">${[
    ['pickup', 'box', 'Заглянуть за коробкой', 'Самовывоз из нашей точки', 'Бесплатно'],
    [
@@ -1599,7 +1972,7 @@ function delivery() {
    )
    .join('')}</div>
  <div class="delivery-facts"><h2>${state.mode === 'pickup' ? 'Одна точка. Много любимых вкусов.' : 'Из нашей пекарни — к тебе.'}</h2><p>${state.mode === 'pickup' ? 'Адрес и часы работы опубликуем перед открытием. Пока можно выбрать десерты и проверить оформление самовывоза.' : 'Зону доставки, время и окончательную стоимость опубликуем перед открытием. Сейчас можно пройти демонстрационное оформление с тестовым адресом.'}</p><a class="primary" href="${state.cart.length ? '#cart' : '#menu'}">${state.cart.length ? 'Вернуться к корзине' : 'Выбрать десерты'}</a></div></div>
- <aside class="delivery-note"><h2>Сначала — вкусное знакомство.</h2><p>Готовимся к запуску. На сайте пока демонстрационные меню и цены.</p><dl><div><dt>Производство</dt><dd>Собственное</dd></div><div><dt>Точек на старте</dt><dd>Одна</dd></div><div><dt>Курьеры</dt><dd>Своя команда</dd></div></dl><a class="text-link" href="#help">Вопросы и ответы ${icon('chevron')}</a></aside></div></section>`;
+ <aside class="delivery-note"><a class="text-link" href="#help">Вопросы и ответы ${icon('chevron')}</a></aside></div></section>`;
 }
 function orderDetail() {
   const raw = location.hash.slice('#order/'.length);
@@ -1652,15 +2025,10 @@ function render() {
           'qty',
           'remove',
           'mode',
-          'theme',
           'action',
         ].includes(key),
       )
     : null;
-  document.documentElement.dataset.theme = state.theme;
-  document
-    .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', { white: '#ffffff', cream: '#fffdfa', cocoa: '#f9f6f3' }[state.theme]);
   const views = {
     menu,
     admin: () => desk(state, photo, location.hash.split('/')[1]),
@@ -1686,6 +2054,11 @@ function render() {
     footer() +
     bottomNav();
   document.title = `Склад десертов — ${{ menu: 'каталог', admin: 'демо админки', offers: 'скидки', collection: 'подборки', gifts: 'подарочные наборы', box: 'собрать коробку', cart: 'корзина', checkout: 'оформление', rewards: 'бонусы', profile: 'профиль', orders: 'история', order: 'детали заказа', delivery: 'доставка и самовывоз' }[route()] || 'десерты'}`;
+  if (route() === 'collection') {
+    const activeTab = app.querySelector?.('.collections [aria-current]');
+    if (activeTab)
+      activeTab.parentElement.scrollLeft = activeTab.offsetLeft - activeTab.parentElement.offsetLeft - 12;
+  }
   if (bars) {
     bars.disconnect();
     for (const el of app.querySelectorAll('.bottom-nav,.dock')) bars.observe(el);
@@ -1705,6 +2078,33 @@ function render() {
     else document.querySelector('main').focus({ preventScroll: true });
   }
 }
+// Keep the product photos, scroll position and focus intact when the quantity changes.
+function refreshQuantity(id) {
+  const tile = app.querySelector?.('[data-sku="' + id + '"]');
+  if (!tile) {
+    render();
+    return;
+  }
+  const control = tile.querySelector('.unit-controls');
+  const line = state.cart.find((l) => l.items.length === 1 && l.items[0] === id);
+  const counter = control.querySelector('.quantity');
+  if (line && counter) {
+    counter.querySelector('span').textContent = line.quantity;
+    counter.querySelector('[data-delta="1"]').disabled = line.quantity >= 99;
+  } else {
+    const hadFocus = control.contains(document.activeElement);
+    control.innerHTML = controls(byId(id));
+    if (hadFocus) control.querySelector('[data-delta="1"],[data-add]')?.focus({ preventScroll: true });
+  }
+  const total = count();
+  for (const cart of app.querySelectorAll('nav [href="#cart"]')) {
+    cart.setAttribute('aria-label', 'Корзина, позиций: ' + total);
+    const badge = cart.querySelector('b');
+    if (!total) badge?.remove();
+    else if (badge) badge.textContent = total;
+    else cart.querySelector('span').insertAdjacentHTML('beforeend', '<b>' + total + '</b>');
+  }
+}
 function addProduct(id) {
   if (!available(state, [id])) return;
   const l = state.cart.find((l) => l.items.length === 1 && l.items[0] === id);
@@ -1715,7 +2115,7 @@ function addProduct(id) {
   if (l) l.quantity++;
   else state.cart.push({ id, items: [id], quantity: 1 });
   persist();
-  render();
+  refreshQuantity(id);
   announce(byId(id).name + ' в корзине, ' + (l?.quantity || 1) + ' шт.');
   bump();
 }
@@ -1727,32 +2127,33 @@ function haptic(duration = 9) {
     } catch {}
   }
 }
+let badgeAnimation;
+const motionPreference = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+motionPreference?.addEventListener?.('change', () => {
+  if (motionPreference.matches) badgeAnimation?.cancel();
+});
 function bump() {
   haptic();
   const badge = document.querySelector('.bottom-nav b');
-  if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
-    badge?.animate?.([{ transform: 'scale(.75)' }, { transform: 'scale(1.17)' }, { transform: 'scale(1)' }], {
-      duration: 210,
-      easing: 'ease-out',
-    });
+  badgeAnimation?.cancel();
+  if (!motionPreference?.matches)
+    badgeAnimation = badge?.animate?.(
+      [{ transform: 'scale(.75)' }, { transform: 'scale(1.17)' }, { transform: 'scale(1)' }],
+      {
+        duration: 210,
+        easing: 'ease-out',
+      },
+    );
 }
 let currentPage = 0,
   galleryPages = [];
-function showFrame(index) {
+function showFrame(index, drag = 0) {
   if (index < 0 || index >= galleryPages.length) return;
   const prev = currentPage;
   currentPage = index;
   const [name, visual, caption] = galleryPages[index];
   const panel = document.querySelector('#gallery');
-  panel.innerHTML = visual;
-  if (prev !== index && dialog.open && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
-    panel.firstElementChild?.animate?.(
-      [
-        { opacity: 0.4, transform: 'translateX(' + Math.sign(index - prev) * 22 + 'px)' },
-        { opacity: 1, transform: 'none' },
-      ],
-      { duration: 205, easing: 'cubic-bezier(.2,.8,.2,1)' },
-    );
+  movePhoto(panel, visual, dialog.open ? index - prev : 0, drag);
   document.querySelector('#caption').textContent = caption;
   document.querySelector('#frame-index').textContent = `${index + 1} из ${galleryPages.length}`;
   document
@@ -1765,47 +2166,86 @@ function openProduct(id, fromHistory = false) {
   opener = document.activeElement;
   if (!fromHistory && window.history?.pushState) window.history.pushState({ dessert: id }, '');
   const pack = id === 'six';
-  galleryPages = [[pack ? 'Внутри' : 'В банке', photo(p), '']];
+  galleryPages = [[pack ? 'Внутри' : 'В банке', photo(p), p.description]];
   if (pack) {
-    galleryPages.push(['Коробка', frame('closed', 'Закрытая белая коробка'), '']);
+    galleryPages.push(['Коробка', frame('closed', 'Закрытая белая коробка'), p.description]);
   } else {
     galleryPages.push(['По слоям', frame(p.layer, 'Слои десерта ' + p.name), p.inside]);
     if (id === 'strawberry')
-      galleryPages.push(['С ложкой', frame('special0', 'Открытая банка с ложкой'), '']);
+      galleryPages.push(['С ложкой', frame('special0', 'Открытая банка с ложкой'), p.description]);
   }
   dialog.innerHTML = `<div class="modal">
- <div class="gallery-top"><span id="frame-index"></span><button class="icon-button" aria-label="Закрыть карточку" data-action="close-product" autofocus>${icon('close')}</button></div>
+ <div class="gallery-top"><span id="frame-index"></span><span class="grabber" aria-hidden="true"></span><button class="icon-button" aria-label="Закрыть карточку" data-action="close-product" autofocus>${icon('close')}</button></div>
  <div class="gallery-side"><div id="gallery" class="${pack ? 'pack' : ''}"></div>
  <div class="gallery-switch" role="group" aria-label="Фото десерта">${galleryPages.map(([label], i) => `<button data-frame="${i}" aria-controls="gallery">${label}</button>`).join('')}</div>
- <div id="caption" aria-live="polite"></div></div>
+ </div>
  <div class="dialog-copy"><h2 id="product-title">${p.name}</h2>
- <div class="facts">${p.note} &nbsp; · &nbsp; ${money(p.price)}</div>
- <p>${p.description}</p>
+ <div class="facts">${p.note}</div>
+ <p id="caption" aria-live="polite"></p>
  ${pack ? `<div class="contents">${p.contents.map(([name]) => `<div><span>${name}</span> <strong>2 шт.</strong></div>`).join('')}</div><p>${money(p.price / 6)} за банку. Такой же состав в конструкторе стоит ${money(retail)}, в ящике дешевле на ${money(retail - p.price)}.</p>` : ''}
  <details><summary>Состав и аллергены ${icon('plus')}</summary><p>${pack ? 'Клубничный и фисташковый десерты с бисквитом и кремом, шоколадный с муссом и ганашем.' : p.inside}</p><p>Возможные аллергены — ${p.allergens.toLowerCase()}.</p><p>Рецептуры и сроки хранения уточняются.</p></details>
  ${reviewBlock(p)}
- <small>Демоверсия. Изображения сгенерированы, цены примерные.</small>
+ <small>Демо · Фото сгенерированы, цены примерные</small>
  </div><div class="buy"><button class="primary full" ${!available(state, [id]) ? 'disabled' : ''} ${route() === 'box' ? `data-action="add-flavor" data-flavor="${id}" ${boxItems.length === boxSize && changing === null ? 'disabled' : ''}` : `data-add="${id}"`}>${!available(state, [id]) ? 'Нет в наличии' : route() === 'box' && boxItems.length === boxSize && changing === null ? 'Коробка заполнена' : (route() === 'box' ? (changing !== null ? 'Заменить · ' : 'В коробку · ') : 'Добавить за ') + money(p.price)}</button></div>
  </div>`;
   showFrame(0);
   dialog.showModal();
   dialog.scrollTop = 0;
 }
-let start = null;
-dialog.addEventListener(
-  'touchstart',
-  (e) => {
-    start = e.target.closest('#gallery') && e.touches.length === 1 ? e.touches[0] : null;
+function selectGift(key) {
+  if (key === recipient) return;
+  const direction = Object.keys(presets).indexOf(key) - Object.keys(presets).indexOf(recipient);
+  recipient = key;
+  const chosen = app.querySelector?.('.gift-grid .chosen');
+  if (!chosen) {
+    render();
+    return;
+  }
+  chosen.parentElement.style.setProperty('--enter-x', Math.sign(direction) * 18 + 'px');
+  for (const button of app.querySelectorAll('[data-jump]')) {
+    const current = button.dataset.jump === key;
+    button.classList.toggle('current', current);
+    button.setAttribute('aria-pressed', String(current));
+  }
+  for (const row of app.querySelectorAll('.gift-grid article')) {
+    const current = row.querySelector('[data-ready]').dataset.ready === key;
+    row.classList.toggle('chosen', current);
+    row.classList.toggle('alternate', !current);
+  }
+  announce(presets[key].name + ' · ' + money(linePrice(presets[key])));
+}
+function selectCollection(key) {
+  if (!Object.hasOwn(collections, key) || key === currentCollection()) return;
+  const tabs = Object.keys(collections);
+  const direction = Math.sign(tabs.indexOf(key) - tabs.indexOf(currentCollection()));
+  window.history.replaceState({ ...window.history.state, scrollY: 0 }, '', '#collection/' + key);
+  const area = document.querySelector('.collection-page');
+  const next = document.createElement('template');
+  next.innerHTML = collection();
+  next.content.querySelector('.collection-results').style.setProperty('--enter-x', direction * 18 + 'px');
+  area.querySelector('.collection-results').replaceWith(next.content.querySelector('.collection-results'));
+  for (const a of area.querySelectorAll('.collections a')) {
+    if (a.hash === location.hash) {
+      a.setAttribute('aria-current', 'page');
+      a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    } else a.removeAttribute('aria-current');
+  }
+  announce(collections[key].name);
+}
+bindTouch(app, dialog, {
+  adjacent: (step) => galleryPages[currentPage + step]?.[1],
+  turn: (step, drag) => showFrame(currentPage + step, drag),
+  close: closeProduct,
+  switchSection: (el, step) => {
+    const gift = el.classList.contains('show');
+    const keys = Object.keys(gift ? presets : collections);
+    const key = keys[keys.indexOf(gift ? recipient : currentCollection()) + step];
+    if (!key) return false;
+    if (gift) selectGift(key);
+    else selectCollection(key);
+    return true;
   },
-  { passive: true },
-);
-dialog.addEventListener(
-  'touchcancel',
-  () => {
-    start = null;
-  },
-  { passive: true },
-);
+});
 dialog.addEventListener('cancel', (e) => {
   e.preventDefault();
   closeProduct();
@@ -1814,18 +2254,6 @@ window.addEventListener('popstate', (e) => {
   if (dialog.open) dialog.close();
   else if (e.state?.dessert) openProduct(e.state.dessert, true);
 });
-dialog.addEventListener(
-  'touchend',
-  (e) => {
-    if (!start) return;
-    const end = e.changedTouches[0],
-      dx = end.clientX - start.clientX,
-      dy = end.clientY - start.clientY;
-    if (Math.abs(dx) > 35 && Math.abs(dx) > 1.4 * Math.abs(dy)) showFrame(currentPage - Math.sign(dx));
-    start = null;
-  },
-  { passive: true },
-);
 dialog.addEventListener('keydown', (e) => {
   if (['ArrowLeft', 'ArrowRight'].includes(e.key) && !e.target.closest('form')) {
     e.preventDefault();
@@ -1833,16 +2261,42 @@ dialog.addEventListener('keydown', (e) => {
   }
 });
 function about() {
-  return `<section class="page"><h1>Склад десертов</h1><p>Бисквит, крем и ягоды в прозрачных банках с ключом. Можно выбрать по одной или взять ящик на шесть.</p><a class="primary" href="#menu">В каталог</a></section>`;
+  return `<section class="page">${backTitle('Склад десертов', '#profile', 'Профиль')}<p>Бисквит, крем и ягоды в прозрачных банках с ключом. Можно выбрать по одной или взять ящик на шесть.</p><a class="primary" href="#menu">В каталог</a></section>`;
 }
 function help() {
-  return `<section class="page"><h1>Помощь</h1><details open><summary>Можно сделать заказ?</summary><p>Пока это демоверсия. Покупки и баллы хранятся в этом браузере. Платежи и отправка на кухню отключены.</p></details><details><summary>Как посмотреть слои?</summary><p>Открой десерт и нажми «По слоям» или смахни фото влево.</p></details><details><summary>Что в ящике?</summary><p>В готовом наборе шесть порций по 180 г. Для своего набора выбери «Ящиками» и нажми «Собрать свою коробку».</p></details><a class="secondary" href="#delivery">Доставка и самовывоз</a></section>`;
+  return `<section class="page">${backTitle('Помощь', '#profile', 'Профиль')}<details open><summary>Можно сделать заказ?</summary><p>Пока это демоверсия. Покупки и баллы хранятся в этом браузере. Платежи и отправка на кухню отключены.</p></details><details><summary>Как посмотреть слои?</summary><p>Открой десерт и нажми «По слоям» или смахни фото влево.</p></details><details><summary>Что в ящике?</summary><p>В готовом наборе шесть порций по 180 г. Для своего набора выбери «Ящиками» и нажми «Собрать свою коробку».</p></details><a class="secondary" href="#delivery">Доставка и самовывоз</a></section>`;
 }
 
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button,a');
   if (!b) return;
   const d = b.dataset;
+  if (b.hash && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+    if (b.classList.contains('back-link')) {
+      if (window.history?.state?.from) {
+        e.preventDefault();
+        window.history.back();
+        return;
+      }
+    } else if (
+      [
+        '#collection',
+        '#offers',
+        '#gifts',
+        '#favorites',
+        '#delivery',
+        '#about',
+        '#help',
+        '#checkout',
+        '#box',
+      ].includes(b.hash) &&
+      b.hash !== location.hash
+    ) {
+      e.preventDefault();
+      openChild(b.hash.slice(1));
+      return;
+    }
+  }
   if (d.unreview) {
     state.reviews = state.reviews.filter((r) => r.id !== d.unreview);
     persist();
@@ -1888,9 +2342,13 @@ document.addEventListener('click', (e) => {
     render();
     return;
   }
+  if (b.matches?.('.collections a') && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+    e.preventDefault();
+    selectCollection(b.hash.split('/')[1]);
+    return;
+  }
   if (d.jump) {
-    recipient = d.jump;
-    render();
+    selectGift(d.jump);
     return;
   }
   if (d.frame !== undefined) {
@@ -1947,7 +2405,7 @@ document.addEventListener('click', (e) => {
     const line = state.cart.find((l) => l.id === d.editbox && l.items.length > 1);
     if (line) {
       if (editingBoxId === line.id) {
-        location.hash = 'box';
+        openChild('box');
         return;
       }
       if (
@@ -1966,7 +2424,7 @@ document.addEventListener('click', (e) => {
       boxSize = line.items.length;
       boxItems = [...line.items];
       saveBoxDraft();
-      location.hash = 'box';
+      openChild('box');
     }
     return;
   }
@@ -1991,9 +2449,9 @@ document.addEventListener('click', (e) => {
     set.has(d.favorite) ? set.delete(d.favorite) : set.add(d.favorite);
     state.favorites = [...set];
     persist();
-    const y = window.scrollY;
-    render();
-    window.scrollTo(0, y);
+    if (route() === 'favorites' || !b.setAttribute) render();
+    else b.setAttribute('aria-pressed', String(set.has(d.favorite)));
+    announce(set.has(d.favorite) ? 'Добавлено в избранное' : 'Убрано из избранного');
     return;
   }
   if (d.category) {
@@ -2048,7 +2506,7 @@ document.addEventListener('click', (e) => {
       l.quantity = Math.min(99, l.quantity + Number(d.delta));
       state.cart = state.cart.filter((l) => l.quantity > 0);
       persist();
-      render();
+      refreshQuantity(l.items[0]);
       announce('В корзине ' + count());
       bump();
       if (l.quantity === 0)
@@ -2069,13 +2527,6 @@ document.addEventListener('click', (e) => {
     }
     return;
   }
-  if (d.theme) {
-    state.theme = d.theme;
-    persist();
-    render();
-    return;
-  }
-
   if (d.repeat) {
     const o = state.orders.find((o) => o.id === d.repeat);
     if (o) {
@@ -2254,6 +2705,7 @@ document.addEventListener('submit', (e) => {
     checkoutDraft.name = state.name;
     persist();
     render();
+    document.querySelector('.preferences').open = true;
     toast('Имя сохранено на этом устройстве');
     return;
   }
@@ -2308,6 +2760,9 @@ dialog.addEventListener('click', (e) => {
   }
 });
 window.addEventListener('hashchange', () => {
+  if (pendingEntry && pendingEntry.hash === location.hash)
+    window.history.replaceState({ from: pendingEntry.from }, '');
+  pendingEntry = null;
   if (location.hash === '#menu/cases') {
     category = 'Ящиками';
     query = '';
@@ -2322,7 +2777,7 @@ window.addEventListener('hashchange', () => {
   }
   if (dialog.open) dialog.close();
   render();
-  window.scrollTo(0, 0);
+  window.scrollTo(0, window.history?.state?.scrollY || 0);
   document.querySelector('main').classList.add('route-enter');
   document.querySelector('main').focus({ preventScroll: true });
 });
