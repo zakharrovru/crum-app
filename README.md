@@ -1,2 +1,5 @@
-# crum-app
-CRUM — dessert web app. Mobile menu, box builder and demo checkout.
+# Склад десертов
+
+[Витрина](https://zakharrovru.github.io/crum-app/#menu) · [Придумать вкус](https://zakharrovru.github.io/crum-app/#jar) · [Клуб](https://zakharrovru.github.io/crum-app/#club)
+
+Демонстрация интерфейса. Здесь можно собрать коробку, придумать рецепт в банке, пройти подбор и поиграть. Заказы, голоса и избранное остаются в текущем браузере. На этой странице нет сбора контактов, приёма реальных заказов, оплаты и админки. Цены, фотографии и составы приведены для примера.
